@@ -1,0 +1,14 @@
+{
+  "name": "The Wellness Revival",
+  "short_name": "Wellness Revival",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1F5C5B",
+  "theme_color": "#1F5C5B",
+  "icons": [
+    {"src": "icons/icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any"},
+    {"src": "icons/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any"},
+    {"src": "icons/icon-512.webp", "type": "image/webp", "sizes": "512x512", "purpose": "maskable"}
+  ]
+}

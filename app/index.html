@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F5C5B">
+<title>The Wellness Revival</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wellness Revival">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--teal:#1F5C5B;--coral:#D9653F;--bg:light-dark(#F7F3EA,#0f2120);--card:light-dark(#fff,#173130);--ink:light-dark(#1d2a29,#eef1ea);--mute:light-dark(#5d6b69,#a7b5b2);--line:light-dark(#e4ddcf,#28504e);--soft:light-dark(#e8f0ee,#1c3b3a);--tealtx:light-dark(#1F5C5B,#7cc4c1);--coraltx:light-dark(#A9472A,#f0916f);--coraldk:#B9502D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:90px;resize:vertical}
+a{color:var(--tealtx)}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header.top{background:var(--teal);color:#F7F3EA;padding:calc(18px + env(safe-area-inset-top)) 0 26px}
+header.top .brand{display:flex;justify-content:space-between;align-items:center;font-size:14px;opacity:.9}
+header.top h1{font-size:34px;margin:14px 0 6px}
+header.top p{margin:0;opacity:.9}
+.chip{display:inline-block;background:rgba(247,243,234,.16);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600}
+.coralchip{background:var(--coraldk);color:#fff}
+.hero{background:var(--coraldk);color:#fff;border-radius:18px;padding:18px;margin:-14px 0 18px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.hero small{font-weight:600;opacity:.9}
+.hero h2{font-size:26px;margin:4px 0 6px}
+.hero p{margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:12px;border:0;background:var(--teal);color:#fff;font-weight:600;text-decoration:none}
+.btn.light{background:#fff;color:var(--teal)}
+.btn.ghost{background:transparent;color:var(--tealtx);border:1.5px solid var(--line)}
+.btn.coral{background:var(--coraldk)}
+.btn.full{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+section.card h3{font-size:22px;margin-bottom:4px}
+.mute{color:var(--mute);font-size:14px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0}
+.day{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:6px 0;text-align:center;min-height:56px;font-size:13px;line-height:1.2}
+.day b{display:block;font-size:17px}
+.day.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.day i{display:block;height:4px;margin:4px 8px 0;border-radius:2px;background:var(--line)}
+.day i span{display:block;height:100%;border-radius:2px;background:var(--coral)}
+.habit{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;min-height:60px}
+.habit:first-of-type{border-top:0}
+.tick{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:15px}
+.habit[data-s="1"] .tick{background:var(--teal);border-color:var(--teal);color:#fff}
+.habit[data-s="2"] .tick{background:var(--coraldk);border-color:var(--coraldk);color:#fff;font-size:11px}
+.habit .t{flex:1}
+.habit .t b{font-weight:600;display:block}
+.habit .t span{font-size:13px;color:var(--mute)}
+.new,.habit .t span.new{display:inline;font-size:11px;font-weight:700;color:#fff;background:var(--coraldk);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:8px 0 4px}
+.scale button{min-height:44px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);font-weight:600;padding:0}
+.scale button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.scale.c button.on{background:var(--coraldk);border-color:var(--coraldk)}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.note.warn{background:light-dark(#fbe7df,#3a2a22)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(var(--tabs,4),1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs button{background:none;border:0;min-height:60px;font-size:12px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button.on{color:var(--coraltx)}
+[hidden]{display:none!important}
+.view{display:none}.view.on{display:block}
+.phase{margin:0 0 18px}
+.phase h3{font-size:22px;margin:0 0 2px}
+.phase .bar{height:6px;border-radius:3px;background:var(--line);margin:8px 0 10px;overflow:hidden}
+.phase .bar span{display:block;height:100%;background:var(--coral)}
+.lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;min-height:56px}
+.lrow .wk{flex:none;width:44px;height:44px;border-radius:10px;background:var(--soft);color:var(--tealtx);display:grid;place-items:center;font-weight:700;font-size:13px;line-height:1.05;text-align:center}
+.lrow.cur{border-color:var(--coral);box-shadow:0 0 0 1px var(--coral)}
+.lrow.cur .wk{background:var(--coraldk);color:#fff}
+.lrow .t{flex:1}.lrow .t b{display:block;font-weight:600}
+.lrow .t span{font-size:13px;color:var(--mute)}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;display:none;padding-bottom:40px}
+.sheet.on{display:block}
+.sheet .head{background:var(--teal);color:#F7F3EA;padding:calc(12px + env(safe-area-inset-top)) 0 22px}
+.sheet .head .back{background:rgba(247,243,234,.16);border:0;color:#fff;border-radius:10px;min-height:44px;padding:0 14px;font-weight:600}
+.sheet .head h2{font-size:30px;margin:14px 0 4px}
+.say{position:relative;cursor:pointer;border-radius:12px;margin:0 -8px;padding:2px 40px 2px 8px;transition:background .15s}
+.say:hover{background:var(--soft)}
+.say.talk{background:light-dark(#fbe7df,#3a2a22);box-shadow:0 0 0 2px var(--coral)}
+.say::after{content:'';position:absolute;right:8px;top:12px;width:22px;height:22px;background:var(--coral);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M11 5L6 9H2v6h4l5 4z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M11 5L6 9H2v6h4l5 4z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E") center/contain no-repeat}
+.say blockquote,.say .note{margin-right:0}
+.lesson h4{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--coraltx);margin:20px 0 6px}
+.lesson ul{padding-left:20px;margin:0}.lesson li{margin:0 0 8px}
+.lesson p{margin:0 0 10px}
+.lesson .sub{font-weight:600;margin-top:12px;list-style:none;margin-left:-20px}
+blockquote{margin:16px 0;padding:14px 16px;background:var(--card);border-left:4px solid var(--coral);border-radius:0 12px 12px 0;font-family:"DM Serif Display",Georgia,serif;font-size:19px;line-height:1.35}
+blockquote cite{display:block;font:600 13px Inter,sans-serif;color:var(--mute);margin-top:8px;font-style:normal}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.ex figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ex video{width:100%;display:block;aspect-ratio:1;background:#fff}
+.ex figcaption{padding:8px 10px;font-size:13px}
+.ex figcaption b{display:block;font-size:14px}
+.bars .r{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2em;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.bars .r .b{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bars .r .b span{display:block;height:100%;background:var(--teal);border-radius:7px}
+.bars .r .b.c span{background:var(--coral)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.big div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.big b{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:32px;font-weight:400;color:var(--tealtx);line-height:1.1}
+.big span{font-size:12px;color:var(--mute)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--teal)}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row2 .btn{flex:1 1 140px}
+label.f,div.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.sync{font-size:12px;color:var(--mute);text-align:center;margin:10px 0}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--teal);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.on{opacity:1}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:4px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="v-today" class="view on">
+  <header class="top"><div class="wrap">
+    <div class="brand"><span>The Wellness Revival</span><span class="chip" id="phaseChip">Phase</span></div>
+    <h1 id="greet">Good morning</h1>
+    <p id="sub">Feel alive again, one habit at a time.</p>
+  </div></header>
+  <div class="wrap">
+    <div class="hero" id="hero"></div>
+    <section class="card" id="trackCard">
+      <h3>Today's habits</h3>
+      <div class="mute">Tap once for done, twice for a minimum day.</div>
+      <div class="days" id="days"></div>
+      <div id="habits"></div>
+      <div class="legend" id="legend"><span><i style="background:var(--teal)"></i>Done</span><span><i style="background:var(--coral)"></i>Minimum day</span></div>
+    </section>
+    <section class="card" id="gratCard" hidden></section>
+    <section class="card" id="weekCard"></section>
+    <section class="card" id="checkCard" hidden></section>
+  </div>
+</div>
+
+<div id="v-lessons" class="view">
+  <header class="top"><div class="wrap">
+    <div class="brand"><span>The Wellness Revival</span><span class="chip">26 weeks</span></div>
+    <h1>Your lessons</h1>
+    <p>One new habit every fortnight. Every earlier habit carries on.</p>
+  </div></header>
+  <div class="wrap" style="padding-top:18px" id="lessonList"></div>
+</div>
+
+<div id="v-progress" class="view">
+  <header class="top"><div class="wrap">
+    <div class="brand"><span>The Wellness Revival</span><span class="chip">Results breed enthusiasm</span></div>
+    <h1>Your progress</h1>
+    <p>Track how you feel and what you can do. The scales are optional.</p>
+  </div></header>
+  <div class="wrap" style="padding-top:18px" id="progressBody"></div>
+</div>
+
+<div id="v-inbox" class="view">
+  <header class="top"><div class="wrap">
+    <div class="brand"><span>The Wellness Revival</span><span class="chip">Coach view</span></div>
+    <h1>Client questions</h1>
+    <p>Premium members' questions. Only you and Kylie can see this tab.</p>
+  </div></header>
+  <div class="wrap" style="padding-top:18px" id="inboxBody"><p class="mute">Loading…</p></div>
+</div>
+
+<div id="v-me" class="view">
+  <header class="top"><div class="wrap">
+    <div class="brand"><span>The Wellness Revival</span></div>
+    <h1>You</h1>
+    <p>Your why, your start date and your settings.</p>
+  </div></header>
+  <div class="wrap" style="padding-top:18px">
+    <section class="card">
+      <h3>Your why</h3>
+      <div class="mute">Finish this: "I want to feel better because…"</div>
+      <label class="f" for="name">First name</label>
+      <input id="name" autocomplete="given-name" placeholder="Your first name">
+      <label class="f" for="why">Why I'm here</label>
+      <textarea id="why" placeholder="I want to feel better because…"></textarea>
+    </section>
+    <section class="card">
+      <h3>Program week</h3>
+      <p class="mute" style="margin:4px 0 8px">You move on when your current habit feels like a 9 out of 10, so 26 weeks can become 28 or 30. Change the week here to preview any part of the program.</p>
+      <div class="row2"><button class="btn ghost" id="wkDown" aria-label="Previous week">− Week</button><div style="flex:1 1 90px;text-align:center;align-self:center;font-weight:700" id="wkNow"></div><button class="btn ghost" id="wkUp" aria-label="Next week">Week +</button></div>
+      <label class="f" for="start">Start date</label>
+      <input type="date" id="start">
+    </section>
+    <section class="card">
+      <h3>Meet Daniel and Kylie</h3>
+      <p style="margin:6px 0 0">We're a Mackay couple in our 50s. Kylie works in aged care and disability support, and got off crutches through strength training and real food. Daniel dropped from 85 kg to 73 kg and now sleeps through the night. This program is the path we took, one habit at a time.</p>
+    </section>
+    <section class="card">
+      <h3>Important</h3>
+      <p style="margin:6px 0 0;font-size:15px">This program shares our personal experience and general education. It isn't medical advice and results vary. Talk to your GP before changing your diet, exercise, fasting or medicines, especially if you have a health condition, are pregnant or breastfeeding, or take regular medication.</p>
+    </section>
+    <section class="card">
+      <h3>Your plan</h3>
+      <p class="mute" style="margin:4px 0 10px">Prototype switch, so you can see both plans.</p>
+      <div id="planList"></div>
+    </section>
+    <section class="card">
+      <h3>Reminders</h3>
+      <div id="remBox"></div>
+    </section>
+    <section class="card">
+      <h3>Reading voice</h3>
+      <p class="mute" style="margin:4px 0 10px">The voice that reads your lessons aloud. Tap one to hear it.</p>
+      <div id="voiceList"></div>
+    </section>
+    <section class="card">
+      <h3>Your privacy</h3>
+      <ul style="margin:8px 0 0;padding-left:20px">
+          <li>We collect your name, your habit ticks and ratings, and any health details you choose to share, such as your answers to the fasting safety check.</li>
+          <li>We use them only to run the program and coach you. We never sell them or share them with supplement brands or advertisers.</li>
+          <li>Your notes, reflect answers and gratitude journal are private. We don’t read them.</li>
+          <li class="dataWhere">Your app data is stored with Anthropic, the company that runs Claude, in the United States.</li>
+          <li>You can see, correct or delete your information at any time by asking us.</li>
+        </ul>
+      <p class="mute" id="consentInfo" style="margin:10px 0 0"></p>
+      <p style="margin:8px 0 0;font-size:15px">To see, correct or delete your information, or to withdraw your consent, tell us on the group call or email us.</p>
+    </section>
+    <section class="card" id="acctBox" hidden>
+      <h3>Your account</h3>
+      <p class="mute" id="acctEmail" style="margin:6px 0 10px"></p>
+      <button class="btn ghost full" id="acctOut">Sign out</button>
+      <button class="btn ghost full" id="acctDel" style="margin-top:10px">Delete my account</button>
+      <div id="acctAsk" hidden class="note warn">This deletes your account and everything in it: ticks, ratings, notes, questions and replies. It can't be undone.
+        <div class="row2"><button class="btn coral" id="acctDelYes">Yes, delete it</button><button class="btn ghost" id="acctDelNo">Keep my account</button></div></div>
+    </section>
+    <section class="card">
+      <h3>Your data</h3>
+      <p class="mute" id="syncInfo" style="margin:6px 0 10px"></p>
+      <button class="btn ghost full" id="reset">Clear all my data</button>
+      <div id="resetAsk" hidden class="note warn">This deletes every tick, rating and note. It can't be undone.
+        <div class="row2"><button class="btn coral" id="resetYes">Yes, clear it</button><button class="btn ghost" id="resetNo">Keep my data</button></div></div>
+    </section>
+    <section class="card"><h3>Prototype notes</h3><p style="margin:6px 0 0;font-size:15px">Quotes from Daniel and Kylie are drafts until they sign them off. The consent screen and privacy summary follow the draft Privacy Policy. All weeks are open so you can preview the whole program.</p></section>
+    <p class="sync">Prototype v0.3 · Dec 2026</p>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="lsTitle">
+  <div class="head"><div class="wrap">
+    <button class="back" id="sheetBack">← Back</button>
+    <div style="margin-top:14px"><span class="chip" id="lsWeek"></span></div>
+    <h2 id="lsTitle"></h2>
+  </div></div>
+  <div class="wrap lesson" id="lsBody"></div>
+</div>
+
+<nav class="tabs" aria-label="Main">
+  <button data-v="today" class="on" aria-current="page"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Today</button>
+  <button data-v="lessons"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Lessons</button>
+  <button data-v="progress"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Progress</button>
+  <button data-v="inbox" id="inboxTab" hidden><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg><span id="inboxLbl">Inbox</span></button>
+  <button data-v="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>You</button>
+</nav>
+<div class="sheet" id="consent" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="head"><div class="wrap"><h2 id="cTitle">Before you start</h2><p style="margin:0">A quick word about your privacy.</p></div></div>
+  <div class="wrap" style="padding-top:18px">
+    <section class="card">
+      <h3>Your information</h3>
+      <ul style="margin:8px 0 0;padding-left:20px">
+          <li>We collect your name, your habit ticks and ratings, and any health details you choose to share, such as your answers to the fasting safety check.</li>
+          <li>We use them only to run the program and coach you. We never sell them or share them with supplement brands or advertisers.</li>
+          <li>Your notes, reflect answers and gratitude journal are private. We don’t read them.</li>
+          <li class="dataWhere">Your app data is stored with Anthropic, the company that runs Claude, in the United States.</li>
+          <li>You can see, correct or delete your information at any time by asking us.</li>
+        </ul>
+      <p class="mute" style="margin:10px 0 0">The full Privacy Policy is on our website.</p>
+    </section>
+    <section class="card">
+      <label class="chk"><input type="checkbox" id="cAge"><span>I’m 18 or over.</span></label>
+      <label class="chk"><input type="checkbox" id="cHealth"><span>I agree to The Wellness Revival collecting and using my health information as set out above and in the Privacy Policy.</span></label>
+      <button class="btn full" id="cGo" disabled>Agree and continue</button>
+      <p class="mute" style="margin:10px 0 0">The program isn’t medical advice. If you have a health condition or take regular medicine, check with your GP before you start.</p>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="fb.js"></script>
+<script>
+{
+const LESSONS=[{"w": 0, "t": "Kick-off, find your why", "habit": "Write down why you're here, and take your starting photos and measures.", "min": "Write one line about why you joined.", "why": ["Hard weeks will come. On those days, a clear reason pulls you back more reliably than willpower. Your starting photos and measures also let you see how far you've come in a few months, and that's when results start breeding enthusiasm."], "how": ["Finish this sentence: \"I want to feel better because…\" Keep going until you hit something that matters, like playing with grandkids, being pain-free at work, or not ending up where you've seen others end up.", "Take front and side photos in the same spot and the same clothes. Nobody else has to see them.", "Write down your waist measurement, then rate your energy, sleep, pain and mood out of 10.", "If you like, put on The Plastic Detox (Netflix) one night this week. It's what opened Kylie's eyes.", "Before you start: if you have a health condition or an injury, or take regular medicine, check with your GP before starting any new program. Tell Daniel and Kylie anything you think we should know, on the group call or, on Premium, by message."], "quotes": [["Kylie", "Mine was simple. I worked in aged care and I didn't want to end up there. I still read it when I need a push."]], "reflect": "What would you love to be able to do in 6 months that you can't do now?"}, {"w": 1, "t": "Walk after dinner", "habit": "Go for a 10-minute walk after dinner.", "min": "Walk to the letterbox and back.", "why": ["A gentle walk after a meal helps your body use the energy from your food, rather than you slumping on the couch. It also gets you outside, clears your head, and gives you time to talk with your partner. And it's the easiest habit there is to start."], "how": ["Anchor it: \"After I put my plate in the sink, I put my shoes on.\"", "Leave your shoes by the door.", "Set a 5-minute timer, then turn around and walk home. That's 10 minutes.", "Tick it off on your tracker. Celebrate. Seriously, say \"done!\""], "quotes": [["Daniel", "Our evening walks are now the best part of the day. It's where we talk properly, with no phones and no telly."]], "reflect": "How did you feel at bedtime on the nights you walked, compared with the nights you didn't?"}, {"w": 2, "t": "Keep walking, make it stick", "habit": "Keep up the after-dinner walk. No new habit this week.", "min": "Walk to the letterbox and back.", "why": ["Most new habits fall over in week 2. That's when the novelty wears off, a busy day hits, and you skip once, then twice. The goal this week isn't longer walks. It's not breaking the chain."], "how": ["Use the \"never miss twice\" rule. Missing one day is life, but missing two starts a new habit of not walking.", "Plan for bad weather: an umbrella, a walk around the shopping centre, or 10 minutes of marching on the spot.", "If 10 minutes feels easy, add 5. If it doesn't, stay at 10.", "Ask a friend or neighbour to walk with you once this week."], "quotes": [["Kylie", "Some nights all I could manage was the letterbox. That still counts. It kept me in the habit."]], "reflect": "What got in the way of a walk this week, and what's your plan for next time?"}, {"w": 3, "t": "Read the label, spot hidden sugar", "habit": "Read the label on 3 foods a day and look for hidden sugar. Keep walking after dinner.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 4, "t": "Label detective, level up", "habit": "Keep reading 3 labels a day, and this time look past the claims on the front of the pack. Keep walking after dinner.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 5, "t": "Set a bedtime, screens off", "habit": "Pick a set bedtime, and turn off screens 30 minutes before it. Keep walking and reading labels.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 6, "t": "Phase 1 wrap-up and what's next", "habit": "Keep all three habits going: the after-dinner walk, reading labels and your bedtime. Then check in on your progress.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 7, "t": "Protein with every meal", "habit": "Have a serve of protein with every meal.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 8, "t": "Protein made easy, shopping and prep", "habit": "Keep protein at every meal, and cook once so you can eat twice.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 9, "t": "Swap your drinks", "habit": "Swap sugary drinks and weeknight alcohol for water, tea, coffee or a sugar-free electrolyte drink.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 10, "t": "Swap one processed snack for real food", "habit": "Keep the drink swaps going, and replace your most common packaged snack with real food.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 11, "t": "12-hour overnight break", "habit": "Leave 12 hours between your last food or drink at night and your first in the morning, for example 7 pm to 7 am. Water, plain tea and black coffee are fine.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 12, "t": "Phase 2 wrap-up and what's next", "habit": "Keep all six habits going: walk, labels, bedtime, protein, drink swaps and the 12-hour break. Then check in.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 13, "t": "Start strength training", "habit": "Do 2 strength sessions this week, about 20 minutes each.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 14, "t": "Good form, then a little more", "habit": "Keep up 2 strength sessions, and focus on doing each move well. Then make one exercise slightly harder.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 15, "t": "Stretch your evening walk to 30 minutes", "habit": "Build your after-dinner walk up to 30 minutes, and keep your 2 strength sessions.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 16, "t": "Walk with others", "habit": "Keep up the 30-minute walk and your 2 strength sessions, and walk with someone at least twice this week.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 17, "t": "Three sessions a week, and add weights", "habit": "Move up to 3 strength sessions a week, using the full range of motion, and start adding weight.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 18, "t": "Phase 3 wrap-up and what's next", "habit": "Keep all your habits going: the 30-minute walk, labels, bedtime, protein, drink swaps, the 12-hour break and 3 strength sessions. Then check in.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 19, "t": "Never heat food in plastic", "habit": "Heat and reheat food in glass, ceramic or stainless steel, never in plastic.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 20, "t": "Glass jars, steel bottles and cotton bags", "habit": "Store food in glass or steel where you can, and take cotton bags for your fruit and veg.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 21, "t": "Read the label on what goes on your skin", "habit": "Read the ingredients on your cleaning and personal care products, such as toothpaste, shampoo, deodorant and body wash, and look for the word “fragrance” or “parfum”.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 22, "t": "Swap one product for fragrance-free", "habit": "Swap one cleaning or skincare product for a fragrance-free version.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 23, "t": "Quiet minutes, 3 thanks and 1 good choice", "habit": "Take 5 minutes each day to sit quietly: reflect, pray, meditate or just breathe. Then write down 3 things you're grateful for and 1 good choice you'll make today.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 24, "t": "Phase 4 wrap-up and what's next", "habit": "Keep all your habits going: the 30-minute walk, labels, bedtime, protein, drink swaps, the 12-hour break, 3 strength sessions, no heating in plastic, one fragrance-free swap, and 5 quiet minutes with your 3 thanks and 1 good choice. Then check in.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 25, "t": "Start keto, with your GP's OK", "habit": "With your GP's OK, start a keto trial: real food, with very few carbs. If keto doesn't suit you, take the gentler low-carb path instead.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 26, "t": "Climb the fasting ladder, then celebrate", "habit": "If your GP is happy and your 12-hour break feels easy (9 out of 10), take the next step on the fasting ladder: 14:10. If keto still feels new (under 9 out of 10), stay at 12 hours this week, because we change one thing at a time. Then do your final check-in.", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}, {"w": 27, "t": "Keep it for life", "habit": "", "min": "", "why": [], "how": [], "quotes": [], "reflect": "", "locked": true}];
+const PHASES=[
+ {n:0,name:'Kick-off',w:[0,0],blurb:'Find your why.'},
+ {n:1,name:'Wake up',w:[1,6],blurb:'Small daily wins: walk, read labels, sleep. The first 2 weeks are free.'},
+ {n:2,name:'Real food',w:[7,12],blurb:'Add good food before taking anything away.'},
+ {n:3,name:'Get strong',w:[13,18],blurb:'Build muscle and bone with weights.'},
+ {n:4,name:'Clean the tank',w:[19,24],blurb:'Your home: plastics, fragrance and a calm mind.'},
+ {n:5,name:'Revival',w:[25,27],blurb:'Keto and the fasting ladder, with your GP\u2019s OK.'}];
+LESSONS.sort((a,b)=>a.w-b.w);
+const VIDS=[['Chair squat','Sit back to a chair, touch lightly, stand up','10'],['Wall or bench push-up','Hands on a wall or bench, lower your chest, push back','10'],['Glute bridge','Lie on your back, knees bent, lift your hips','12'],['Row','Band or backpack with books, pull to your ribs','10 each side'],['Plank','On your knees or toes, body straight','20 sec'],['Farmer carry','Carry two full shopping bags or water bottles','30 m']];
+const STAY='Stay with the 12-hour break, and don\u2019t start keto or longer fasts, if any of these apply: you\u2019re pregnant or breastfeeding; you have, or have had, an eating disorder; you\u2019re underweight; you have type 1 diabetes or kidney disease; you take medicine that must be taken with food. Talk to your GP before any change if you take diabetes or blood pressure medicine, are having cancer treatment, or are older and frail. Some diabetes medicines (such as SGLT-2 inhibitors) can be dangerous with keto, so never change your diet around them without your doctor.';
+const EXTRA={};
+const HABITS=[
+ {id:'walk',short:'Walk',from:1,to:14,name:w=>w>=11?'Walk after dinner (10 to 25 min)':w>=7?'Walk after dinner (10 to 20 min)':w>=3?'Walk after dinner (10 or 15 min)':'10-minute walk after dinner',min:()=>'Walk to the letterbox and back'},
+ {id:'walk30',short:'30-min walk',from:15,name:()=>'30-minute walk',min:()=>'A 10-minute walk'},
+ {id:'labels',short:'Labels',from:3,name:()=>'Read 3 food labels',min:()=>'Read 1 label'},
+ {id:'bed',short:'Bedtime',from:5,name:()=>'Bedtime, screens off 30 min before',min:()=>'Screens off 10 min before'},
+ {id:'protein',short:'Protein',from:7,name:()=>'Protein with every meal',min:()=>'Protein at breakfast'},
+ {id:'swap',short:'Swaps',from:9,name:w=>w>=10?'Drinks and snack swapped':'Sugary drinks swapped',min:()=>'Swap one drink'},
+ {id:'fast12',short:'12-hr break',from:11,to:25,name:()=>'12-hour overnight break',min:()=>'Nothing to eat after dinner'},
+ {id:'fastlad',short:'Overnight break',from:26,name:()=>'Overnight break: 12 hours or 14:10 (your step on the ladder)',min:()=>'A 12-hour overnight break'},
+ {id:'lift',short:'Strength',from:13,to:16,name:()=>'Strength session',min:()=>'5 squats and 5 wall push-ups',weekly:()=>2},
+ {id:'lift3',short:'Strength x3',from:17,name:()=>'Strength session with weights',min:()=>'5 squats and 5 wall push-ups (aim for at least 2 sessions this week)',weekly:()=>3},
+ {id:'plastic',short:'No plastic',from:19,name:w=>w>=20?'Glass or steel, cotton produce bags':'No heating food in plastic',min:()=>'Never microwave in plastic'},
+ {id:'fragrance',short:'Fragrance',from:21,name:w=>w>=22?'Fragrance-free swap in use':'Check product labels for fragrance',min:()=>'Read one product label'},
+ {id:'reflect',short:'Quiet + thanks',from:23,name:()=>'5 quiet minutes, then 3 thanks and 1 good choice',min:()=>'3 slow breaths and 1 thing you\u2019re grateful for'},
+ {id:'revival',short:'Revival',from:25,name:()=>'Keto (or low-carb) day',min:()=>'No bread, pasta, rice or sugar at one meal'}];
+const MILESTONES=[0,6,12,18,24,26];
+const SCREEN=['Diabetes medicine','Blood pressure medicine','Pregnant or breastfeeding','A past or current eating disorder','Underweight','Medicines you must take with food','Cancer treatment','Type 1 diabetes','Kidney disease'];
+const KEY='wr-app-v1';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=ymd(new Date());
+
+let S;
+function fresh(){return{v:1,name:'',why:'',start:today,week:0,log:{},weekly:{},checkins:{},screen:{},updated:0}}
+try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+let db=null,docRef=null,saveT=null,selDay=today,lastFocus=null;
+
+function save(remote=true){
+  S.updated=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(remote&&docRef){clearTimeout(saveT);saveT=setTimeout(()=>{docRef.set(JSON.parse(JSON.stringify(S))).catch(()=>{})},1200)}
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)}
+const lesson=w=>LESSONS.find(l=>l.w===w);
+const phaseOf=w=>PHASES.find(p=>w>=p.w[0]&&w<=p.w[1])||PHASES[5];
+const active=w=>HABITS.filter(h=>w>=h.from&&(!h.to||w<=h.to));
+const isNew=(h,w)=>w-h.from<2;
+
+function render(){renderToday();renderLessons();renderProgress();renderMe();renderConsent()}
+function renderConsent(){const c=$('consent');c.classList.toggle('on',!S.consent);const i=$('consentInfo');if(i)i.textContent=S.consent?'You agreed on '+new Date(S.consent.at).toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})+'.':'';if(!S.consent){$('cAge').checked=false;$('cHealth').checked=false;$('cGo').disabled=true}}
+
+function renderToday(){
+  const w=S.week,p=phaseOf(w),L=lesson(w);
+  const hr=new Date().getHours();
+  $('greet').textContent=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+(S.name?', '+S.name:'');
+  $('phaseChip').textContent=w===0?'Kick-off week':'Phase '+p.n+' \u00b7 '+p.name;
+  $('hero').innerHTML=`<small>Week ${w} of 26</small><h2>${esc(L.t)}</h2><p>${esc(L.habit)}</p><button class="btn light" data-open="${w}">Read this week's lesson</button>`;
+  // days strip
+  const ds=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);ds.push(d)}
+  const hs=active(w);
+  $('days').innerHTML=ds.map(d=>{const k=ymd(d),lg=S.log[k]||{},n=hs.filter(h=>lg[h.id]).length,pc=hs.length?Math.round(n/hs.length*100):0;
+    return `<button class="day${k===selDay?' on':''}" data-day="${k}" aria-label="${d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})}">${d.toLocaleDateString('en-AU',{weekday:'short'})}<b>${d.getDate()}</b><i><span style="width:${pc}%"></span></i></button>`}).join('');
+  const lg=S.log[selDay]||{};
+  if(!hs.length){
+    $('legend').hidden=true;$('habits').innerHTML=`<p style="margin:6px 0 0">No daily habits yet. This week is about your <b>why</b>. Write it on the You tab, do your starting check-in below, then start week 1.</p>`;
+  }else{
+    $('legend').hidden=false;const wk=weekDates(selDay);
+    $('habits').innerHTML=hs.map(h=>{const s=lg[h.id]||0;let extra='';
+      if(h.weekly){const c=wk.filter(k=>(S.log[k]||{})[h.id]).length;extra=` \u00b7 ${c} of ${h.weekly(w)} this week`}
+      return `<button class="habit" data-h="${h.id}" data-s="${s}" aria-label="${esc(h.name(w))}: ${s===1?'done':s===2?'minimum day':'not done'}. Tap to change."><span class="tick">${s===1?'\u2713':s===2?'min':''}</span><span class="t"><b>${esc(h.name(w))}${isNew(h,w)?'<span class="new">New</span>':''}</b><span>${s===2?'Minimum day: ':'Minimum: '}${esc(h.min(w))}${extra}</span></span></button>`}).join('');
+  }
+  renderWeekCard();renderCheckCard();renderGrat();
+}
+function renderGrat(){
+  const c=$('gratCard');if(S.week<23){c.hidden=true;return}
+  c.hidden=false;S.journal=S.journal||{};const J=S.journal[selDay]||{g:['','',''],c:''};
+  const d=parse(selDay).toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
+  c.innerHTML=`<h3>3 thanks and 1 good choice</h3><div class="mute">${esc(d)}. After your quiet minutes, write them here. Only you can see this.</div>`+
+    [0,1,2].map(i=>`<label class="f" for="g${i}">I\u2019m grateful for (${i+1})</label><input id="g${i}" maxlength="200" value="${esc(J.g[i]||'')}">`).join('')+
+    `<label class="f" for="gc">One good choice I\u2019ll make today</label><input id="gc" maxlength="200" value="${esc(J.c||'')}">`;
+}
+function weekDates(k){const d=parse(k),day=(d.getDay()+6)%7,out=[];for(let i=0;i<7;i++){const x=new Date(d);x.setDate(d.getDate()-day+i);out.push(ymd(x))}return out}
+
+function scale(name,val,cls='',lab=name){return `<div class="scale ${cls}" role="group" aria-label="${lab}, 1 to 10">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-sc="${name}" data-n="${n}" class="${val===n?'on':''}" aria-pressed="${val===n}">${n}</button>`).join('')}</div>`}
+
+function renderWeekCard(){
+  const w=S.week,W=S.weekly[w]||{},L=lesson(w);
+  const fortEnd=w>0&&w%2===0&&w<26;
+  let h=`<h3>How do you feel?</h3><div class="mute">Week ${w}. If you feel good, you're doing something good for you. If not, we look at what to change.</div>${scale('feel',W.feel,'','How do you feel')}<div class="ends"><span>Awful</span><span>Amazing</span></div>`;
+  if(W.feel&&W.feel<=3)h+=`<div class="note warn">Sorry you're feeling low. If you're unwell, please talk to your GP. In an emergency call 000. To talk to someone now, Lifeline is 13 11 14.</div>`;
+  h+=`<label class="f" for="wnote">Anything to note this week?</label><textarea id="wnote" placeholder="Wins, struggles, anything you want to remember">${esc(W.note||'')}</textarea><p class="mute" style="margin:6px 0 0">Only you can see this note.</p>`;
+  if(w>=26)h+=ciBox(w,W);
+  h+=askBox(w);
+  if(L.reflect)h+=`<div class="note"><b>Reflect:</b> ${esc(L.reflect)}<label class="f" for="wreflect" style="margin-top:10px">Your answer</label><textarea id="wreflect" placeholder="Write your thoughts. You can look back on them in Progress.">${esc(W.reflect||'')}</textarea></div>`;
+  if(w>0){
+    h+=`<div class="f">How settled does this fortnight's habit feel? (the 9 out of 10 rule)</div>${scale('rating',W.rating,'c','How settled the habit feels')}<div class="ends"><span>Not yet</span><span>Automatic</span></div>`;
+    if(fortEnd&&W.rating&&W.rating<9)h+=`<div class="note warn"><b>The 9 out of 10 rule:</b> under 9 means take another week on this habit before adding the next one. There's no rush.</div>`;
+  }
+  const next=w<26;
+  if(next){
+    const hold=fortEnd&&W.rating&&W.rating<9;
+    h+=`<div class="row2">${hold?`<button class="btn" id="stay">Stay another week</button><button class="btn ghost" id="adv">Move on anyway</button>`:`<button class="btn${w===0&&!(S.checkins[0])?' ghost':''}" id="adv">Start week ${w+1}</button>`}</div>`;
+  }else h+=`<div class="note"><b>You've finished the 26 weeks.</b> From here: a monthly check-in, weights 3 to 4 times a week with a daily walk, and, for those who want more, "Find your fire".<br><button class="btn ghost" data-open="27" style="margin-top:10px">Read: Keep it for life</button></div>`;
+  $('weekCard').innerHTML=h;
+}
+
+function ratingKeys(w){const k=[['energy','Energy'],['sleep','Sleep'],['painfree','Pain-free (10 = no pain)'],['mood','Mood']];if(w>=12)k.push(['cravings','Free of cravings']);if(w>=18)k.push(['strength','Strength']);return k}
+function renderCheckCard(){
+  const w=S.week,c=$('checkCard');
+  let h='';
+  if(w===0)h+=`<div class="note" style="margin-top:0"><b>Before you start:</b> if you have a health condition or an injury, or take regular medicine, check with your GP before starting any new program. Tell Daniel and Kylie anything you think we should know, on the group call or, on Premium, by message.</div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0">`;
+  if(w===10){
+    h+=`<h3>Fasting safety check</h3><div class="mute">Next week we add our first fasting step, a 12-hour overnight break. Tick any that apply to you. Only you can see your answers.</div>`;
+    h+=SCREEN.map((s,i)=>`<label class="chk"><input type="checkbox" id="scr${i}" data-scr="${i}" ${S.screen[i]?'checked':''}><span>${s}</span></label>`).join('');
+    if(Object.values(S.screen).some(Boolean))h+=`<div class="note warn"><b>Thanks for telling us.</b> Before you start any fasting, including the 12-hour break in week 11, please see your GP and take this list with you. Then let Daniel and Kylie know what your GP said, so we can adjust your plan. Tell us too about anything else you think might be important, such as an injury, a health condition or a medicine not listed here. You can tell us on the group call or, on Premium, send us a message. Until then, skip the fasting steps and keep going with everything else.</div><div class="note"><b>The good news:</b> eating well, moving more and reaching a healthy weight can improve many common health conditions. Your GP can tell you what\u2019s possible for you, and never change or stop a medicine without them.</div>`;
+    else h+=`<p class="mute" style="margin:8px 0 0">Anything else you think might be important, like an injury or another health condition? Let Daniel and Kylie know on the group call or in a message.</p>`;
+    h+=`<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">`;
+  }
+  if(MILESTONES.includes(w)){
+    const C=S.checkins[w]||{};
+    h+=`<h3>${w===0?'Starting':'Week '+w} check-in</h3><div class="mute">Rate each out of 10 (10 is best). ${w===0?'Take front and side photos too, in the same spot and clothes. Nobody else has to see them.':'Take your photos and measures again.'}</div>`;
+    h+=ratingKeys(w).map(([k,l])=>`<div class="f">${l}</div>${scale('ck-'+k,C[k],'',l)}`).join('');
+    h+=`<label class="f" for="waist">Waist (cm)</label><input id="waist" inputmode="decimal" placeholder="e.g. 92" value="${esc(C.waist??'')}">`;
+    if(w===18||w===26)h+=`<label class="f" for="squats">Strength test: good-form squats</label><input id="squats" inputmode="numeric" value="${esc(C.squats??'')}"><label class="f" for="pushups">Good-form push-ups</label><input id="pushups" inputmode="numeric" value="${esc(C.pushups??'')}">`;
+  }
+  c.hidden=!h;c.innerHTML=h;
+}
+
+function renderLessons(){
+  $('lessonList').innerHTML=PHASES.map(p=>{
+    const ls=LESSONS.filter(l=>l.w>=p.w[0]&&l.w<=p.w[1]);
+    const done=ls.filter(l=>l.w<S.week).length;
+    return `<div class="phase"><h3>${p.n?'Phase '+p.n+': ':''}${p.name}</h3><div class="mute">${p.blurb}</div><div class="bar"><span style="width:${Math.round(done/ls.length*100)}%"></span></div>`+
+     ls.map(l=>`<button class="lrow${l.w===S.week?' cur':''}" data-open="${l.w}"><span class="wk">${l.w>26?'After':'Wk<br>'+l.w}</span><span class="t"><b>${esc(l.t)}</b><span>${l.w===S.week?'This week \u00b7 ':l.w<S.week?'Done \u00b7 ':''}${l.w>26?'For life':'5-minute read'}</span></span></button>`).join('')+'</div>';
+  }).join('');
+}
+
+function openLesson(w){
+  stopTalk();
+  const L=lesson(w),p=phaseOf(w);
+  $('lsWeek').textContent=(w===0?'Kick-off':'Phase '+p.n+' \u00b7 '+p.name)+(w>26?' \u00b7 After week 26':' \u00b7 Week '+w);
+  $('lsTitle').textContent=L.t;
+  const ex=EXTRA[w]||{};let h='';
+  if(L.habit)h+=`<h4>This week's habit</h4><p>${esc(L.habit)}</p>`+(L.min?`<h4>Minimum day</h4><p>${esc(L.min)}</p>`:'');
+  if(L.locked)h+=`<div class="note"><b>This lesson opens when you join the full program.</b> Your first 2 weeks are free. From week 3, members get every lesson, the weekly group call and more. Your habit ticks keep working either way. Ask Daniel and Kylie at the group call, or email <a href="mailto:hello@thewellnessrevival.com">hello@thewellnessrevival.com</a>.</div>`;
+  if(ex.pre)h+=ex.pre.map(x=>`<div class="note">${fmt(x)}</div>`).join('');
+  if(ex.warn)h+=`<div class="note warn">${esc(ex.warn)}</div>`;
+  if(L.why.length)h+=`<h4>Why it matters</h4>`+L.why.map(x=>`<p>${fmt(x)}</p>`).join('');
+  if(L.how.length){
+    h+=`<h4>How to do it</h4><ul>`+L.how.map(x=>{let li=/:$/.test(x)?`<li class="sub">${esc(x)}</li>`:`<li>${fmt(x)}</li>`;
+      if(ex.after&&x.startsWith(ex.after))li+=`</ul>${tbl(ex.table)}<ul>`;if(ex.after2&&x.startsWith(ex.after2))li+=`</ul>${tbl(ex.table2)}<ul>`;return li}).join('')+`</ul>`;
+    if(w===13)h+=`<h4>Starter workout with Vita</h4><p class="mute">2 rounds, resting about a minute between exercises. Tap a clip to play.</p><div class="ex">${VIDS.map((v,i)=>`<figure><video src="videos/${i+1}.mp4" controls playsinline preload="metadata" muted loop></video><figcaption><b>${v[0]}</b>${v[1]} \u00b7 ${v[2]}</figcaption></figure>`).join('')}</div>`;
+    if(w===14||w===17)h+=`<p><button class="btn ghost" data-open="13">Watch the starter workout videos</button></p>`;
+  }
+  h+=L.quotes.map(q=>`<blockquote>"${esc(q[1])}"<cite>${esc(q[0])}</cite></blockquote>`).join('');
+  if(L.reflect)h+=`<div class="note"><b>Reflect:</b> ${esc(L.reflect)}</div>`;
+  if(w===2)h+=`<div class="note"><b>Your free weeks end here.</b> The full program carries on from week 3 with Read the label.</div>`;
+  if(w>=19&&w<=24)h+=`<div class="note warn"><b>Safety:</b> if you have asthma, eczema or allergies, ask your GP or pharmacist before trying new products, and patch-test anything new on your skin. Don\u2019t mix cleaning products, especially vinegar or ammonia with bleach.</div>`;
+  if(w>=13&&w<=18)h+=`<div class="note warn"><b>Safety first:</b> if you have back pain, an injury, a heart condition or joint replacements, see your GP or physio before starting.</div>`;
+  if(w>=11&&Object.values(S.screen).some(Boolean))h+=`<div class="note warn">You ticked something on the fasting check in week 10. Only take fasting steps your GP has OK\u2019d, and let Daniel and Kylie know what they said so we can adjust your plan.</div>`;
+  h+=`<p class="mute" style="margin-top:22px">Our personal experience and general education, not medical advice.</p><div class="row2">${w>0?`<button class="btn ghost" data-open="${w-1}">← Week ${w-1}</button>`:''}${w<27?`<button class="btn ghost" data-open="${w+1}">${w===26?'After week 26':'Week '+(w+1)} →</button>`:''}</div>`;
+  $('lsBody').innerHTML=(L.locked?'':`<button class="btn coral full" id="listenAll" style="margin-top:16px">\u25B6 Listen to the whole lesson</button><p class="mute" style="margin:6px 0 0;text-align:center">Or tap any section to hear it.</p>`)+h;
+  wrapSay();
+  if(!$('sheet').classList.contains('on'))lastFocus=document.activeElement;const sh=$('sheet');sh.classList.add('on');document.querySelectorAll('.view,nav.tabs').forEach(x=>x.inert=true);sh.scrollTop=0;document.body.style.overflow='hidden';$('sheetBack').focus();
+}
+function fmt(x){const m=x.match(/^([^.:!?]{3,45}[.:?]) (.*)$/);return m&&/^(Start your weekly check-in|Quality matters|We lift|Gym or home|Quick fasting|Hungry or habit|Level up|Swap your cooking|Worth asking|Quality carbs|Daniel and Kylie|Everyone is|Check first|Ride the wave|Walk option|Spot highly processed|Other ways plastic|Bottled water|Plastic tea bags|Plastic chopping|Synthetic fabrics|The fish bowl|A note on the science|See your GP first|What’s fine|Keep it flexible|Every 12)/.test(x)?`<b>${esc(m[1])}</b> ${esc(m[2])}`:esc(x)}
+function tbl(t){return `<div class="scroll"><table><thead><tr>${t[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<td><b>${esc(c)}</b></td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+// Read aloud: Claude voice where offered, else the device's own voice
+let tts=null,talking=null;
+(async()=>{try{if(window.claude?.use){tts=await claude.use('tts');renderVoices();tts?.onState?.(({state})=>{if(state==='idle')markTalk(null)})}}catch(e){tts=null}})();
+function sayText(el){return el.innerText.replace(/\s+\n/g,'\n').replace(/\u2192|\u2190/g,'').trim()}
+function markTalk(el){document.querySelectorAll('.say.talk').forEach(x=>x.classList.remove('talk'));talking=el;if(el)el.classList.add('talk');const b=$('listenAll');if(b)b.textContent=el?'\u25A0 Stop listening':'\u25B6 Listen to the whole lesson'}
+function stopTalk(){try{tts?.stop?.()}catch(e){}try{speechSynthesis.cancel()}catch(e){}markTalk(null)}
+const FEM=/sonia|libby|hazel|susan|kate|serena|martha|stephanie|fiona|female|natasha|karen|catherine|zira|jenny|aria/i,MALE=/ryan|george|thomas|daniel|oliver|arthur|william|james|lee|male\b/i;
+function pickMale(){let vs=[];try{vs=speechSynthesis.getVoices()}catch(e){}const en=vs.filter(x=>/^en/i.test(x.lang));return en.find(x=>/en[-_]AU/i.test(x.lang)&&MALE.test(x.name))||en.find(x=>/en[-_]GB/i.test(x.lang)&&MALE.test(x.name))||en.find(x=>MALE.test(x.name))||null}
+function pickVoice(){return (isMale()&&pickMale())||pickFemale()}
+function pickFemale(){let vs=[];try{vs=speechSynthesis.getVoices()}catch(e){}
+  const gb=vs.filter(x=>/en[-_]GB/i.test(x.lang));
+  return gb.find(x=>/natural/i.test(x.name)&&FEM.test(x.name))||gb.find(x=>FEM.test(x.name))||gb.find(x=>!MALE.test(x.name))||vs.find(x=>/en[-_]AU/i.test(x.lang)&&FEM.test(x.name))||vs.find(x=>/^en/i.test(x.lang)&&FEM.test(x.name))||gb[0]||vs.find(x=>/^en/i.test(x.lang))||null}
+const VOICES=[['device','Female'],['male','Male']];
+const isMale=()=>!!S.voice&&S.voice!=='device';
+const SAMPLE='Hi, welcome to The Wellness Revival. Tap any part of a lesson and I\u2019ll read it to you.';
+function renderVoices(){const c=$('voiceList');if(!c)return;const cur=isMale()?'male':'device';
+  c.innerHTML=VOICES.map(v=>`<button class="lrow${v[0]===cur?' cur':''}" data-voice="${v[0]}" aria-pressed="${v[0]===cur}"><span class="wk">${v[0]===cur?'\u2713':'\u25B6'}</span><span class="t"><b>${esc(v[1])}</b></span></button>`).join('')}
+try{speechSynthesis.onvoiceschanged=renderVoices}catch(e){}
+function deviceSay(parts,onEach){try{speechSynthesis.cancel();const vs=speechSynthesis.getVoices();const v=pickVoice();
+  parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.text);if(v)u.voice=v;u.lang=v?.lang||'en-AU';u.rate=.95;u.onstart=()=>markTalk(p.el);if(i===parts.length-1)u.onend=()=>markTalk(null);speechSynthesis.speak(u)});return true}catch(e){toast('Sorry, this device can\u2019t read aloud.');markTalk(null);return false}}
+function talk(parts){
+  const cv=isMale()?'default':null;
+  if(tts&&cv){markTalk(parts[0].el);const lines=parts.map((p,i)=>Object.assign({text:p.text.slice(0,1900),id:String(i),language:'en'},cv==='default'?{}:{voice:cv}));
+    tts.onLine?.(({id})=>{const p=parts[+id];if(p)markTalk(p.el)});
+    tts.speak(lines).catch(e=>{if(e&&e.code==='not_granted'){tts=null;deviceSay(parts)}else if(e&&e.code!=='viewer_stopped')markTalk(null)});return}
+  deviceSay(parts);
+}
+function talkEl(el){if(talking===el){stopTalk();return}stopTalk();talk([{el,text:sayText(el)}])}
+function talkAll(){const els=[...document.querySelectorAll('#lsBody .say')];stopTalk();talk([{el:$('lsTitle'),text:$('lsTitle').textContent},...els.map(el=>({el,text:sayText(el)}))])}
+function wrapSay(){
+  const b=$('lsBody'),kids=[...b.children];let grp=null;
+  kids.forEach(k=>{
+    if(k.id==='listenAll'||k.matches('p.mute')||k.classList.contains('row2')){grp=null;return}
+    if(k.tagName==='H4'||k.tagName==='BLOCKQUOTE'||k.classList.contains('note')||!grp){
+      grp=document.createElement('div');grp.className='say';grp.tabIndex=0;grp.setAttribute('role','button');
+      grp.setAttribute('aria-label','Listen: '+(k.tagName==='H4'?k.textContent:k.tagName==='BLOCKQUOTE'?'quote':'note'));
+      k.before(grp);
+    }
+    grp.appendChild(k);
+    if(k.tagName==='BLOCKQUOTE'||k.classList.contains('note'))grp=null;
+  });
+}
+document.addEventListener('click',e=>{const s=e.target.closest('#lsBody .say');if(!s||e.target.closest('video,button,a'))return;talkEl(s)});
+document.addEventListener('keydown',e=>{const s=e.target.closest?.('#lsBody .say');if(s&&(e.key==='Enter'||e.key===' ')&&e.target===s){e.preventDefault();talkEl(s)}});
+function closeLesson(){stopTalk();$('sheet').classList.remove('on');document.body.style.overflow='';document.querySelectorAll('.view,nav.tabs').forEach(x=>x.inert=false);lastFocus?.focus?.()}
+
+function renderProgress(){
+  const days=Object.keys(S.log).filter(k=>Object.values(S.log[k]).some(Boolean)).sort();
+  let streak=0;{const d=new Date();if(!(S.log[ymd(d)]&&Object.values(S.log[ymd(d)]).some(Boolean)))d.setDate(d.getDate()-1);while(S.log[ymd(d)]&&Object.values(S.log[ymd(d)]).some(Boolean)){streak++;d.setDate(d.getDate()-1)}}
+  const ticks=days.reduce((a,k)=>a+Object.values(S.log[k]).filter(Boolean).length,0);
+  let h=`<div class="big"><div><b>${streak}</b><span>day streak</span></div><div><b>${ticks}</b><span>habits ticked</span></div><div><b>${S.week}</b><span>of 26 weeks</span></div></div>`;
+  const fw=Object.keys(S.weekly).map(Number).filter(w=>S.weekly[w].feel).sort((a,b)=>a-b);
+  h+=`<section class="card"><h3>How you've felt</h3>`+(fw.length?`<div class="bars">${fw.map(w=>`<div class="r"><span>Week ${w}</span><div class="b"><span style="width:${S.weekly[w].feel*10}%"></span></div><b>${S.weekly[w].feel}</b></div>`).join('')}</div>`:`<p class="mute">Rate "How do you feel?" each week on the Today tab and it shows here.</p>`)+`</section>`;
+  const cw=MILESTONES.filter(w=>S.checkins[w]);
+  h+=`<section class="card"><h3>Check-ins</h3>`;
+  if(!cw.length)h+=`<p class="mute">Your check-ins at weeks 0, 6, 12, 18, 24 and 26 show here, so you can see how far you've come.</p>`;
+  else{
+    const first=cw[0],last=cw[cw.length-1];
+    h+=`<p class="mute">${cw.length>1?`Week ${first} (teal) compared with week ${last} (coral).`:`Week ${first}. Your next check-in adds a comparison.`}</p><div class="bars">`;
+    ratingKeys(26).forEach(([k,l])=>{const a=S.checkins[first][k],b=S.checkins[last][k];if(!a&&!b)return;
+      h+=`<div class="r"><span>${l}</span><div class="b"><span style="width:${(a||0)*10}%"></span></div><b>${a||'\u2013'}</b></div>`;
+      if(cw.length>1)h+=`<div class="r"><span></span><div class="b c"><span style="width:${(b||0)*10}%"></span></div><b>${b||'\u2013'}</b></div>`});
+    h+=`</div>`;
+    const wa=cw.map(w=>[w,S.checkins[w].waist]).filter(x=>x[1]);
+    if(wa.length)h+=`<p style="margin:12px 0 0"><b>Waist:</b> ${wa.map(x=>`week ${x[0]} ${esc(x[1])} cm`).join(' \u00b7 ')}</p>`;
+  }
+  h+=`</section>`;
+  const hs=active(S.week);
+  if(hs.length){
+    const wk=weekDates(today);
+    h+=`<section class="card"><h3>This week, habit by habit</h3><div class="bars">${hs.map(x=>{const n=wk.filter(k=>(S.log[k]||{})[x.id]).length,t=x.weekly?x.weekly(S.week):7;return `<div class="r"><span>${esc(x.short)}</span><div class="b"><span style="width:${Math.min(100,n/t*100)}%"></span></div><b>${n}/${t}</b></div>`}).join('')}</div></section>`;
+  }
+  const jd=Object.keys(S.journal||{}).filter(k=>{const J=S.journal[k];return J.g.some(x=>x.trim())||J.c.trim()}).sort().reverse();
+  if(jd.length)h+=`<section class="card"><h3>Your gratitude journal</h3>`+jd.slice(0,14).map(k=>{const J=S.journal[k];return `<div style="border-top:1px solid var(--line);padding:10px 0"><div class="mute">${esc(parse(k).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}))}</div>${J.g.filter(x=>x.trim()).map(x=>`<div>\u2022 ${esc(x)}</div>`).join('')}${J.c.trim()?`<div style="margin-top:4px"><b>Good choice:</b> ${esc(J.c)}</div>`:''}</div>`}).join('')+(jd.length>14?`<p class="mute">Showing your last 14 days.</p>`:'')+`</section>`;
+  const rw=Object.keys(S.weekly).map(Number).filter(w=>(S.weekly[w].reflect||'').trim()||(S.weekly[w].note||'').trim()).sort((a,b)=>b-a);
+  h+=`<section class="card"><h3>Looking back</h3>`+(rw.length?rw.map(w=>{const W=S.weekly[w],L=lesson(w);return `<div style="border-top:1px solid var(--line);padding:10px 0"><div class="mute">Week ${w} \u00b7 ${esc(L?L.t:'')}</div>${(W.reflect||'').trim()?`<p style="margin:6px 0 0"><b>${esc(L?.reflect||'Reflect')}</b><br>${esc(W.reflect)}</p>`:''}${(W.note||'').trim()?`<p style="margin:6px 0 0"><b>Your note</b><br>${esc(W.note)}</p>`:''}</div>`}).join(''):`<p class="mute">Your answers to each week's Reflect question, and your notes, show here so you can see how far you've come.</p>`)+`</section>`;
+  $('progressBody').innerHTML=h;
+}
+
+function renderMe(){
+  renderPlans();renderRem();
+  renderVoices();
+  if(document.activeElement!==$('name'))$('name').value=S.name||'';
+  if(document.activeElement!==$('why'))$('why').value=S.why||'';
+  $('start').value=S.start||today;
+  $('wkNow').textContent='Week '+S.week;
+  $('syncInfo').textContent=docRef?'Saved to your Claude account, so it follows you between your phone and computer.':'Saved on this device only.';
+}
+
+// Phone reminders (store app only): daily habit nudge and Monday lesson
+const LN=()=>window.Capacitor?.isNativePlatform?.()&&window.Capacitor.Plugins?.LocalNotifications;
+const REM=[['daily','Daily habit reminder','Time for today\u2019s habit. Even a minimum day counts.','19:00'],['monday','New lesson on Monday','Your new lesson is ready. Take 5 minutes to read it.','07:00']];
+function remState(){S.rem=S.rem||{};REM.forEach(([k,, ,d])=>{S.rem[k]=S.rem[k]||{on:false,time:d}});return S.rem}
+function renderRem(){const b=$('remBox');if(!b)return;
+  if(!LN()){b.innerHTML=`<p class="mute" style="margin:4px 0 0">Reminders on your phone come with the phone app. For now, we\u2019ll send your weekly lesson and a mid-week nudge by email.</p>`;return}
+  const r=remState();
+  b.innerHTML=REM.map(([k,l])=>`<label class="chk"><input type="checkbox" id="rem-${k}" ${r[k].on?'checked':''}><span>${l}</span></label><label class="f" for="remt-${k}" style="margin-top:0">Time</label><input type="time" id="remt-${k}" value="${esc(r[k].time)}">`).join('')+`<p class="mute" id="remMsg" style="margin:8px 0 0"></p>`}
+async function applyRem(){const P=LN();if(!P)return;const r=remState();
+  try{await P.cancel({notifications:[{id:1},{id:2}]})}catch(e){}
+  if(!r.daily.on&&!r.monday.on){$('remMsg').textContent='Reminders are off.';return}
+  try{const perm=await P.requestPermissions();if(perm.display!=='granted'){$('remMsg').textContent='To get reminders, allow notifications for Wellness Revival in your phone\u2019s settings.';return}
+    const list=[];REM.forEach(([k,,body],i)=>{if(!r[k].on)return;const [hh,mm]=r[k].time.split(':').map(Number);
+      list.push({id:i+1,title:'The Wellness Revival',body,schedule:{on:k==='monday'?{weekday:2,hour:hh,minute:mm}:{hour:hh,minute:mm},allowWhileIdle:true}})});
+    await P.schedule({notifications:list});$('remMsg').textContent='Reminders set.'}
+  catch(e){$('remMsg').textContent='Sorry, the reminder couldn\u2019t be set. Please try again.'}}
+document.addEventListener('change',e=>{const id=e.target.id||'';if(!/^remt?-/.test(id))return;const r=remState(),k=id.split('-')[1];
+  if(id.startsWith('remt-'))r[k].time=e.target.value||r[k].time;else r[k].on=e.target.checked;save();applyRem()});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.v){document.querySelectorAll('nav.tabs button').forEach(b=>{b.classList.toggle('on',b===t);b.toggleAttribute('aria-current',b===t)});document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t.dataset.v));scrollTo(0,0);return}
+  if(t.dataset.open!==undefined){openLesson(+t.dataset.open);return}
+  if(t.id==='sheetBack'){closeLesson();return}
+  if(t.dataset.voice){S.voice=t.dataset.voice;save();renderVoices();stopTalk();talk([{el:null,text:SAMPLE}]);return}
+  if(t.dataset.plan){S.plan=t.dataset.plan;save();renderPlans();renderWeekCard();toast(S.plan==='premium'?'Premium: ask Daniel and Kylie directly':'Standard plan');return}
+  if(t.id==='askSend'){sendQ();return}
+  if(t.id==='ciSend'){sendCI();return}
+  if(t.dataset.reply!==undefined){sendReply(+t.dataset.reply);return}
+  if(t.id==='listenAll'){if(talking){stopTalk();return}talkAll();return}
+  if(t.dataset.day){selDay=t.dataset.day;renderToday();return}
+  if(t.dataset.h){const lg=S.log[selDay]=S.log[selDay]||{},s=((lg[t.dataset.h]||0)+1)%3;if(s)lg[t.dataset.h]=s;else delete lg[t.dataset.h];save();renderToday();renderProgress();if(s===1)toast('Done! Nice work.');else if(s===2)toast('Minimum day still counts.');return}
+  if(t.dataset.sc){const n=+t.dataset.n,k=t.dataset.sc,w=S.week;
+    if(k.startsWith('ck-')){const C=S.checkins[w]=S.checkins[w]||{};C[k.slice(3)]=n}
+    else{const W=S.weekly[w]=S.weekly[w]||{};W[k]=n}
+    save();renderWeekCard();renderCheckCard();renderProgress();return}
+  if(t.id==='adv'){S.week=Math.min(26,S.week+1);save();selDay=today;render();scrollTo(0,0);toast('Week '+S.week+': '+lesson(S.week).t);return}
+  if(t.id==='stay'){toast('Good call. Another week on this habit.');return}
+  if(t.id==='wkUp'||t.id==='wkDown'){S.week=Math.max(0,Math.min(26,S.week+(t.id==='wkUp'?1:-1)));save();render();return}
+  if(t.id==='reset'){$('resetAsk').hidden=false;return}
+  if(t.id==='resetNo'){$('resetAsk').hidden=true;return}
+  if(t.id==='cGo'){if(!($('cAge').checked&&$('cHealth').checked))return;S.consent={at:Date.now(),v:'1.0'};save();renderConsent();return}
+  if(t.id==='resetYes'){S=fresh();save();$('resetAsk').hidden=true;render();toast('Cleared.');return}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='cAge'||e.target.id==='cHealth'){$('cGo').disabled=!($('cAge').checked&&$('cHealth').checked);return}
+  const t=e.target;
+  if(t.dataset.scr!==undefined){S.screen[t.dataset.scr]=t.checked;save();renderCheckCard();return}
+  if(t.id==='start'&&t.value){S.start=t.value;save()}
+});
+document.addEventListener('input',e=>{
+  const t=e.target,w=S.week;
+  if(t.id==='name'){S.name=t.value.slice(0,40);save();$('greet').textContent=$('greet').textContent.split(',')[0]+(S.name?', '+S.name:'')}
+  else if(t.id==='why'){S.why=t.value;save()}
+  else if(/^g[012c]$/.test(t.id)){S.journal=S.journal||{};const J=S.journal[selDay]=S.journal[selDay]||{g:['','',''],c:''};if(t.id==='gc')J.c=t.value.slice(0,200);else J.g[+t.id[1]]=t.value.slice(0,200);save();clearTimeout(window.__rp);window.__rp=setTimeout(renderProgress,800)}
+  else if(t.id==='ciWin'||t.id==='ciHelp'){(S.weekly[w]=S.weekly[w]||{})[t.id]=t.value.slice(0,500);save()}
+  else if(t.id==='wnote'){(S.weekly[w]=S.weekly[w]||{}).note=t.value;save()}
+  else if(t.id==='wreflect'){(S.weekly[w]=S.weekly[w]||{}).reflect=t.value;save();clearTimeout(window.__rp);window.__rp=setTimeout(renderProgress,800)}
+  else if(['waist','squats','pushups'].includes(t.id)){(S.checkins[w]=S.checkins[w]||{})[t.id]=t.value.slice(0,8);save();renderProgress()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on'))closeLesson()});
+
+// ---- Questions: Standard = group call, Premium = inbox ----
+let uid=null,isCoach=false,myQs={},myReplies={},allQs=[],allReplies={},coachList=[];
+const PLANS=[['standard','Standard','Weekly lesson, tracker and the weekly live group call with Daniel and Kylie'],['premium','Premium','Everything in Standard, plus send questions to Daniel and Kylie and get a written reply']];
+function renderPlans(){const c=$('planList');if(!c)return;const cur=S.plan||'standard';c.innerHTML=PLANS.map(p=>`<button class="lrow${p[0]===cur?' cur':''}" data-plan="${p[0]}" aria-pressed="${p[0]===cur}"><span class="wk">${p[0]===cur?'\u2713':''}</span><span class="t"><b>${p[1]}</b><span>${p[2]}</span></span></button>`).join('')}
+function fmtWhen(t){try{return new Date(t).toLocaleString('en-AU',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(e){return''}}
+function ciBox(w,W){
+  let h=`<div class="note" style="margin-top:14px"><b>Weekly check-in with Daniel and Kylie</b><div class="mute" style="margin-top:4px">From week 26 on, send us a quick check-in each week. It takes a minute and keeps us in your corner.</div>`;
+  const sent=Object.entries(myQs).filter(([k,q])=>q.w===w&&q.ci).sort((a,b)=>a[1].at-b[1].at);
+  h+=sent.map(([k,q])=>{const r=myReplies[k];return `<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><b>Sent</b> <span class="mute">${esc(fmtWhen(q.at))}</span><br>${esc(q.text).replace(/\n/g,'<br>')}${r?`<div style="margin-top:8px"><b>Reply from Daniel and Kylie</b> <span class="mute">${esc(fmtWhen(r.at))}</span><br>${esc(r.text)}</div>`:`<div class="mute" style="margin-top:6px">${(S.plan||'standard')==='premium'?'We read every check-in and reply in writing.':'We read every check-in and pick things up at the weekly group call.'}</div>`}</div>`}).join('');
+  if(sent.length)return h+`</div>`;
+  h+=`<label class="f" for="ciWin">One win this week</label><input id="ciWin" maxlength="300" value="${esc(W.ciWin||'')}"><label class="f" for="ciHelp">Anything you'd like a hand with? (optional)</label><input id="ciHelp" maxlength="500" value="${esc(W.ciHelp||'')}">`;
+  if(!uid)return h+`<p class="mute">Open the app from your Claude link to send your check-in. This copy can't send messages.</p></div>`;
+  return h+`<div class="row2"><button class="btn" id="ciSend">Send my check-in</button></div></div>`;
+}
+function ciText(w){const W=S.weekly[w]||{},wk=weekDates(today),hs=active(w);let n=0,t=0;wk.forEach(k=>{if(k<=today){hs.forEach(h=>{t++;if((S.log[k]||{})[h.id])n++})}});
+  return [`How I feel: ${W.feel?W.feel+' out of 10':'not rated'}`,`Habits ticked so far this week: ${n} of ${t}`,`Win: ${(W.ciWin||'').trim()||'(none written)'}`].concat((W.ciHelp||'').trim()?[`Would like a hand with: ${W.ciHelp.trim()}`]:[]).join('\n')}
+async function sendCI(){
+  const W=S.weekly[S.week]||{};if(!W.feel&&!(W.ciWin||'').trim()){toast('Add how you feel or a win first.');return}
+  if(!db||!uid)return;const btn=$('ciSend');btn.disabled=true;btn.textContent='Sending…';
+  try{const ref=db.doc('inbox/'+uid);const snap=await ref.get();const cur=snap.exists?JSON.parse(JSON.stringify(snap.data())):{qs:{}};
+    const k=String(Date.now());cur.qs=cur.qs||{};cur.qs[k]={w:S.week,ci:true,text:ciText(S.week).slice(0,1000),at:Date.now()};cur.name=(S.name||'').slice(0,40);cur.updated=Date.now();
+    await ref.set(cur);myQs=cur.qs;toast('Check-in sent to Daniel and Kylie.');}
+  catch(e){toast('Couldn\u2019t send. Please try again.')}
+  renderWeekCard();
+}
+function askBox(w){
+  if((S.plan||'standard')!=='premium')return `<div class="note"><b>Got a question?</b> Bring it to the weekly group call with Daniel and Kylie. <span class="mute">Premium members can also send questions here and get a written reply.</span></div>`;
+  let h=`<label class="f" for="askText">Ask Daniel and Kylie</label>`;
+  const qs=Object.entries(myQs).filter(([k,q])=>q.w===w&&!q.ci).sort((a,b)=>a[1].at-b[1].at);
+  h+=qs.map(([k,q])=>{const r=myReplies[k];return `<div class="note"><b>You asked</b> <span class="mute">${esc(fmtWhen(q.at))}</span><br>${esc(q.text)}${r?`<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><b>Reply from Daniel and Kylie</b> <span class="mute">${esc(fmtWhen(r.at))}</span><br>${esc(r.text)}</div>`:`<div class="mute" style="margin-top:6px">Sent. We usually reply within 2 working days.</div>`}</div>`}).join('');
+  if(!uid)return h+`<p class="mute">Open the app from your Claude link to send questions. This copy can't send messages.</p>`;
+  return h+`<textarea id="askText" placeholder="Type your question" maxlength="1000"></textarea><div class="row2"><button class="btn" id="askSend">Send to Daniel and Kylie</button></div>`;
+}
+async function sendQ(){
+  const ta=$('askText'),text=(ta?.value||'').trim();if(!text){toast('Type your question first.');return}
+  if(!db||!uid)return;
+  const btn=$('askSend');btn.disabled=true;btn.textContent='Sending…';
+  try{const ref=db.doc('inbox/'+uid);const snap=await ref.get();const cur=snap.exists?JSON.parse(JSON.stringify(snap.data())):{qs:{}};
+    const k=String(Date.now());cur.qs=cur.qs||{};cur.qs[k]={w:S.week,text:text.slice(0,1000),at:Date.now()};cur.name=(S.name||'').slice(0,40);cur.updated=Date.now();
+    await ref.set(cur);myQs=cur.qs;ta.value='';toast('Sent to Daniel and Kylie.');}
+  catch(e){toast('Couldn\u2019t send. Please try again.')}
+  renderWeekCard();
+}
+function renderInbox(){
+  const b=$('inboxBody');if(!b)return;
+  coachList=[];allQs.forEach(c=>Object.entries(c.qs||{}).forEach(([k,q])=>coachList.push({uid:c.uid,name:c.name,k,q,r:(allReplies[c.uid]||{})[k]})));
+  coachList.sort((a,b)=>(!!a.r-!!b.r)||b.q.at-a.q.at);
+  const open=coachList.filter(x=>!x.r).length;
+  $('inboxLbl').textContent=open?`Inbox (${open})`:'Inbox';
+  if(!coachList.length){b.innerHTML=`<section class="card"><h3>No questions yet</h3><p class="mute">Questions from Premium members, and weekly check-ins from everyone in week 26 and beyond, show here. Try it: set your own plan to Premium on the You tab and send one.</p></section>`;return}
+  b.innerHTML=`<p class="mute" style="margin:0 0 10px">${open} waiting for a reply.</p>`+coachList.map((x,i)=>`<section class="card"><div class="mute">${x.q.ci?'<b>Weekly check-in</b> \u00b7 ':''}${esc(x.name||'A client')} \u00b7 Week ${esc(x.q.w)} \u00b7 ${esc(fmtWhen(x.q.at))}</div><p style="margin:6px 0 0">${esc(x.q.text).replace(/\n/g,'<br>')}</p>`+
+   (x.r?`<div class="note"><b>You replied</b> <span class="mute">${esc(fmtWhen(x.r.at))}</span><br>${esc(x.r.text)}</div>`:`<label class="f" for="rep${i}">Your reply</label><textarea id="rep${i}" maxlength="2000" placeholder="Write a reply"></textarea><div class="row2"><button class="btn" data-reply="${i}">Send reply</button></div>`)+`</section>`).join('');
+}
+async function sendReply(i){
+  const x=coachList[i],ta=$('rep'+i),text=(ta?.value||'').trim();if(!x||!text){toast('Write a reply first.');return}
+  try{const ref=db.doc('replies/'+x.uid);const snap=await ref.get();const cur=snap.exists?JSON.parse(JSON.stringify(snap.data())):{};
+    cur[x.k]={text:text.slice(0,2000),at:Date.now()};await ref.set(cur);allReplies[x.uid]=cur;renderInbox();toast('Reply sent.')}
+  catch(e){toast('Couldn\u2019t send. Please try again.')}
+}
+function setupQuestions(u){
+  db.doc('inbox/'+uid).onSnapshot(s=>{myQs=(s.exists&&s.data().qs)||{};renderWeekCard()},()=>{});
+  db.doc('replies/'+uid).onSnapshot(s=>{myReplies=s.exists?s.data():{};renderWeekCard()},()=>{});
+  (async()=>{try{isCoach=!!(await u.isOwner())||!!(await u.canEdit())}catch(e){}
+    if(!isCoach)return;
+    $('inboxTab').hidden=false;document.documentElement.style.setProperty('--tabs',5);
+    db.collection('inbox').onSnapshot(s=>{allQs=s.docs.map(d=>Object.assign({uid:d.id},d.data()));renderInbox()},()=>{});
+    db.collection('replies').onSnapshot(s=>{allReplies={};s.docs.forEach(d=>allReplies[d.id]=d.data());renderInbox()},()=>{});
+  })();
+}
+
+render();
+
+// Sync to the viewer's Claude account when available
+(async()=>{
+  try{
+    let d,u;
+    if(window.WRFB?.configured){
+      document.querySelectorAll('.dataWhere').forEach(li=>li.textContent='Your app data is stored with Google Firebase in Sydney, Australia.');
+      const r=await WRFB.ready();if(!r)return;d=r.db;u=r.u;
+      $('acctBox').hidden=false;$('acctEmail').textContent='Signed in as '+WRFB.email();
+      $('acctOut').onclick=()=>WRFB.signOut();
+      $('acctDel').onclick=()=>{$('acctAsk').hidden=false};
+      $('acctDelNo').onclick=()=>{$('acctAsk').hidden=true};
+      $('acctDelYes').onclick=async()=>{try{await WRFB.deleteAccount();try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
+        catch(e){toast(e.message==='relogin'?'For safety, please sign in again, then tap Delete my account.':'Couldn\u2019t delete. Please try again.')}};
+    }else{
+      if(!window.claude?.use)return;
+      [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    }
+    if(!d||!u)return;
+    const id=await u.id();if(!id)return;
+    db=d;const ref=db.doc('data/users/'+id+'/progress');
+    const snap=await ref.get();
+    if(snap.exists){const r=snap.data();if(r&&r.updated>S.updated){S=JSON.parse(JSON.stringify(r));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}
+    docRef=ref;uid=id;setupQuestions(u);
+    if(!snap.exists||S.updated>(snap.data()?.updated||0))save();
+    render();
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
