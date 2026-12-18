@@ -748,7 +748,7 @@ async function loadMember(){
   member=await WRFB.member();
   if(member&&member.plan)S.plan=member.plan==='premium'?'premium':'standard';else S.plan='standard';
   renderPlans();
-  if(WRFB.emailVerified()){ // members and coaches can read them; others are refused
+  if(WRFB.emailVerified()||await WRFB.refreshUser()){ // members and coaches (refresh picks up a confirm done since sign-in) can read them; others are refused
     try{const got=await WRFB.lessons();let n=0;
       got.forEach(x=>{if(!x||!x.L)return;const i=LESSONS.findIndex(l=>l.w===x.w);if(i<0)return;LESSONS[i]=x.L;if(x.x)EXTRA[x.w]=x.x;n++});
       if(n)toast('Welcome back. All your lessons are open.');}
