@@ -768,7 +768,7 @@ function renderCoachTools(){
    <label class="f" for="lsFile">Lessons file (member-lessons.json)</label><input id="lsFile" type="file" accept=".json,application/json"><p class="mute" id="lsMsg" role="status" style="margin:6px 0 0"></p></section>`;
   $('lsFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$('lsMsg');m.textContent='Uploading\u2026';
     try{const list=JSON.parse(await f.text());if(!Array.isArray(list)||!list.every(x=>Number.isInteger(x.w)&&x.L))throw new Error('bad');
-      const n=await WRFB.uploadLessons(list);m.textContent=`Done: ${n} lessons uploaded.`}
+      const n=await WRFB.uploadLessons(list);list.forEach(x=>{const i=LESSONS.findIndex(l=>l.w===x.w);if(i>=0){LESSONS[i]=x.L;if(x.x)EXTRA[x.w]=x.x}});render();m.textContent=`Done: ${n} lessons uploaded. They’re open now.`}
     catch(err){m.textContent=err.message==='bad'?'That isn\u2019t the member lessons file.':'Upload failed. Please try again.'}};
 }
 async function addMember(){
