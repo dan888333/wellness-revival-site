@@ -174,7 +174,8 @@ label.f,div.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
     <h1>Client questions</h1>
     <p>Premium members' questions. Only you and Kylie can see this tab.</p>
   </div></header>
-  <div class="wrap" style="padding-top:18px" id="inboxBody"><p class="mute">Loading…</p></div>
+  <div class="wrap" style="padding-top:18px" id="coachTools"></div>
+  <div class="wrap" id="inboxBody"><p class="mute">Loading…</p></div>
 </div>
 
 <div id="v-me" class="view">
@@ -209,7 +210,7 @@ label.f,div.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
     </section>
     <section class="card">
       <h3>Your plan</h3>
-      <p class="mute" style="margin:4px 0 10px">Prototype switch, so you can see both plans.</p>
+      <p class="mute" id="planNote" style="margin:4px 0 10px">Prototype switch, so you can see both plans.</p>
       <div id="planList"></div>
     </section>
     <section class="card">
@@ -248,8 +249,8 @@ label.f,div.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
       <div id="resetAsk" hidden class="note warn">This deletes every tick, rating and note. It can't be undone.
         <div class="row2"><button class="btn coral" id="resetYes">Yes, clear it</button><button class="btn ghost" id="resetNo">Keep my data</button></div></div>
     </section>
-    <section class="card"><h3>Prototype notes</h3><p style="margin:6px 0 0;font-size:15px">Quotes from Daniel and Kylie are drafts until they sign them off. The consent screen and privacy summary follow the draft Privacy Policy. All weeks are open so you can preview the whole program.</p></section>
-    <p class="sync">Prototype v0.3 · Dec 2026</p>
+    <section class="card" id="protoCard"><h3>Prototype notes</h3><p style="margin:6px 0 0;font-size:15px">Quotes from Daniel and Kylie are drafts until they sign them off. The consent screen and privacy summary follow the draft Privacy Policy. All weeks are open so you can preview the whole program.</p></section>
+    <p class="sync" id="verLine">Prototype v0.3 · Dec 2026</p>
   </div>
 </div>
 
@@ -445,7 +446,7 @@ function openLesson(w){
   $('lsTitle').textContent=L.t;
   const ex=EXTRA[w]||{};let h='';
   if(L.habit)h+=`<h4>This week's habit</h4><p>${esc(L.habit)}</p>`+(L.min?`<h4>Minimum day</h4><p>${esc(L.min)}</p>`:'');
-  if(L.locked)h+=`<div class="note"><b>This lesson opens when you join the full program.</b> Your first 2 weeks are free. From week 3, members get every lesson, the weekly group call and more. Your habit ticks keep working either way. Ask Daniel and Kylie at the group call, or email <a href="mailto:hello@thewellnessrevival.com">hello@thewellnessrevival.com</a>.</div>`;
+  if(L.locked)h+=`<div class="note"><b>This lesson opens when you join the full program.</b> Your first 2 weeks are free. From week 3, members get every lesson, the weekly group call and more. Your habit ticks keep working either way. <b>Already a member?</b> Sign in with the email you joined with${window.WRFB?.configured&&!WRFB.emailVerified()?', then tap the link in the confirm email we sent you':''}. Questions? Ask at the group call, or email <a href="mailto:hello@thewellnessrevival.com">hello@thewellnessrevival.com</a>.</div>`;
   if(ex.pre)h+=ex.pre.map(x=>`<div class="note">${fmt(x)}</div>`).join('');
   if(ex.warn)h+=`<div class="note warn">${esc(ex.warn)}</div>`;
   if(L.why.length)h+=`<h4>Why it matters</h4>`+L.why.map(x=>`<p>${fmt(x)}</p>`).join('');
@@ -583,6 +584,10 @@ document.addEventListener('click',e=>{
   if(t.dataset.voice){S.voice=t.dataset.voice;save();renderVoices();stopTalk();talk([{el:null,text:SAMPLE}]);return}
   if(t.dataset.plan){S.plan=t.dataset.plan;save();renderPlans();renderWeekCard();toast(S.plan==='premium'?'Premium: ask Daniel and Kylie directly':'Standard plan');return}
   if(t.id==='askSend'){sendQ();return}
+  if(t.id==='vfSend'){WRFB.sendVerify().then(()=>toast('Sent. Check your inbox (and junk folder).'),()=>toast('Please wait a minute, then try again.'));return}
+  if(t.id==='vfDone'){WRFB.refreshUser().then(ok=>{if(ok){toast('Thanks! Opening your lessons\u2026');loadMember()}else toast('Not confirmed yet. Tap the link in the email first.')});return}
+  if(t.id==='mAdd'){addMember();return}
+  if(t.dataset.mdel!==undefined){delMember(t.dataset.mdel);return}
   if(t.id==='ciSend'){sendCI();return}
   if(t.dataset.reply!==undefined){sendReply(+t.dataset.reply);return}
   if(t.id==='listenAll'){if(talking){stopTalk();return}talkAll();return}
@@ -621,7 +626,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classLis
 // ---- Questions: Standard = group call, Premium = inbox ----
 let uid=null,isCoach=false,myQs={},myReplies={},allQs=[],allReplies={},coachList=[];
 const PLANS=[['standard','Standard','Weekly lesson, tracker and the weekly live group call with Daniel and Kylie'],['premium','Premium','Everything in Standard, plus send questions to Daniel and Kylie and get a written reply']];
-function renderPlans(){const c=$('planList');if(!c)return;const cur=S.plan||'standard';c.innerHTML=PLANS.map(p=>`<button class="lrow${p[0]===cur?' cur':''}" data-plan="${p[0]}" aria-pressed="${p[0]===cur}"><span class="wk">${p[0]===cur?'\u2713':''}</span><span class="t"><b>${p[1]}</b><span>${p[2]}</span></span></button>`).join('')}
+let member=undefined; // undefined = prototype switch; null = free starter; {plan} = paying member
+function renderPlans(){const c=$('planList');if(!c)return;
+  if(member!==undefined){$('planNote').hidden=true;const p=member?PLANS.find(x=>x[0]===member.plan)||PLANS[0]:null;
+    c.innerHTML=p?`<div class="lrow cur"><span class="wk">\u2713</span><span class="t"><b>${p[1]} member</b><span>${p[2]}. Every lesson is open.</span></span></div>`
+     :`<div class="lrow"><span class="t"><b>Free starter</b><span>Kick-off plus weeks 1 and 2. From week 3, members get every lesson and the weekly group call.${window.Capacitor?'':' To join, see <a href="https://thewellnessrevival.com/#join">thewellnessrevival.com</a>.'}</span></span></div>`;
+    if(member&&!WRFB.emailVerified())c.innerHTML+=`<div class="note warn"><b>One last step:</b> confirm your email to open your member lessons. Tap the link in the email we sent to ${esc(WRFB.email())}, then tap Done.<div class="row2"><button class="btn" id="vfDone">Done</button><button class="btn ghost" id="vfSend">Send it again</button></div></div>`;
+    return}const cur=S.plan||'standard';c.innerHTML=PLANS.map(p=>`<button class="lrow${p[0]===cur?' cur':''}" data-plan="${p[0]}" aria-pressed="${p[0]===cur}"><span class="wk">${p[0]===cur?'\u2713':''}</span><span class="t"><b>${p[1]}</b><span>${p[2]}</span></span></button>`).join('')}
 function fmtWhen(t){try{return new Date(t).toLocaleString('en-AU',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(e){return''}}
 function ciBox(w,W){
   let h=`<div class="note" style="margin-top:14px"><b>Weekly check-in with Daniel and Kylie</b><div class="mute" style="margin-top:4px">From week 26 on, send us a quick check-in each week. It takes a minute and keeps us in your corner.</div>`;
@@ -667,7 +678,7 @@ function renderInbox(){
   coachList.sort((a,b)=>(!!a.r-!!b.r)||b.q.at-a.q.at);
   const open=coachList.filter(x=>!x.r).length;
   $('inboxLbl').textContent=open?`Inbox (${open})`:'Inbox';
-  if(!coachList.length){b.innerHTML=`<section class="card"><h3>No questions yet</h3><p class="mute">Questions from Premium members, and weekly check-ins from everyone in week 26 and beyond, show here. Try it: set your own plan to Premium on the You tab and send one.</p></section>`;return}
+  if(!coachList.length){b.innerHTML=`<section class="card"><h3>No questions yet</h3><p class="mute">Questions from Premium members, and weekly check-ins from everyone in week 26 and beyond, show here.${window.WRFB?.configured?'':' Try it: set your own plan to Premium on the You tab and send one.'}</p></section>`;return}
   b.innerHTML=`<p class="mute" style="margin:0 0 10px">${open} waiting for a reply.</p>`+coachList.map((x,i)=>`<section class="card"><div class="mute">${x.q.ci?'<b>Weekly check-in</b> \u00b7 ':''}${esc(x.name||'A client')} \u00b7 Week ${esc(x.q.w)} \u00b7 ${esc(fmtWhen(x.q.at))}</div><p style="margin:6px 0 0">${esc(x.q.text).replace(/\n/g,'<br>')}</p>`+
    (x.r?`<div class="note"><b>You replied</b> <span class="mute">${esc(fmtWhen(x.r.at))}</span><br>${esc(x.r.text)}</div>`:`<label class="f" for="rep${i}">Your reply</label><textarea id="rep${i}" maxlength="2000" placeholder="Write a reply"></textarea><div class="row2"><button class="btn" data-reply="${i}">Send reply</button></div>`)+`</section>`).join('');
 }
@@ -677,12 +688,51 @@ async function sendReply(i){
     cur[x.k]={text:text.slice(0,2000),at:Date.now()};await ref.set(cur);allReplies[x.uid]=cur;renderInbox();toast('Reply sent.')}
   catch(e){toast('Couldn\u2019t send. Please try again.')}
 }
+// ---- Members (website and store app, Firebase only) ----
+async function loadMember(){
+  member=await WRFB.member();
+  if(member&&member.plan)S.plan=member.plan==='premium'?'premium':'standard';else S.plan='standard';
+  renderPlans();
+  if(member&&WRFB.emailVerified()){
+    try{const got=await WRFB.lessons();let n=0;
+      got.forEach(x=>{if(!x||!x.L)return;const i=LESSONS.findIndex(l=>l.w===x.w);if(i<0)return;LESSONS[i]=x.L;if(x.x)EXTRA[x.w]=x.x;n++});
+      if(n)toast('Welcome back. All your lessons are open.');}
+    catch(e){}
+  }
+  render();
+}
+let members=[];
+function renderCoachTools(){
+  const c=$('coachTools');if(!c)return;
+  c.innerHTML=`<section class="card"><h3>Members</h3><p class="mute" style="margin:4px 0 10px">Add the email each person paid with. They sign in to the app with that email to open weeks 3 and on.</p>
+   <label class="f" for="mEmail">Email</label><input id="mEmail" type="email" autocomplete="off">
+   <div class="row2"><select id="mPlan" aria-label="Plan" style="font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff"><option value="standard">Standard</option><option value="premium">Premium</option></select><button class="btn" id="mAdd">Add member</button></div>
+   ${members.length?members.map(m=>`<div class="lrow" style="margin-top:8px"><span class="t"><b>${esc(m.email)}</b><span>${m.plan==='premium'?'Premium':'Standard'}</span></span><button class="btn ghost" data-mdel="${esc(m.email)}" style="width:auto">Remove</button></div>`).join(''):'<p class="mute" style="margin:10px 0 0">No members yet.</p>'}
+  </section>
+  <section class="card"><h3>Member lessons</h3><p class="mute" style="margin:4px 0 10px">Upload the member lessons file (weeks 3 and on) after the lessons change. Only members can read them.</p>
+   <label class="f" for="lsFile">Lessons file (member-lessons.json)</label><input id="lsFile" type="file" accept=".json,application/json"><p class="mute" id="lsMsg" role="status" style="margin:6px 0 0"></p></section>`;
+  $('lsFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$('lsMsg');m.textContent='Uploading\u2026';
+    try{const list=JSON.parse(await f.text());if(!Array.isArray(list)||!list.every(x=>Number.isInteger(x.w)&&x.L))throw new Error('bad');
+      const n=await WRFB.uploadLessons(list);m.textContent=`Done: ${n} lessons uploaded.`}
+    catch(err){m.textContent=err.message==='bad'?'That isn\u2019t the member lessons file.':'Upload failed. Please try again.'}};
+}
+async function addMember(){
+  const em=($('mEmail').value||'').trim().toLowerCase(),plan=$('mPlan').value;
+  if(!/^[^@\s/]+@[^@\s/]+\.[^@\s/]+$/.test(em)){toast('Please check the email address.');return}
+  try{await WRFB.addMember(em,plan);toast('Added '+em)}catch(e){toast('Couldn\u2019t add. Please try again.')}
+}
+async function delMember(em){
+  if(!confirmDel[em]){confirmDel[em]=1;toast('Tap Remove again to remove '+em);setTimeout(()=>delete confirmDel[em],4000);return}
+  try{await WRFB.removeMember(em);toast('Removed '+em)}catch(e){toast('Couldn\u2019t remove. Please try again.')}
+}
+const confirmDel={};
 function setupQuestions(u){
   db.doc('inbox/'+uid).onSnapshot(s=>{myQs=(s.exists&&s.data().qs)||{};renderWeekCard()},()=>{});
   db.doc('replies/'+uid).onSnapshot(s=>{myReplies=s.exists?s.data():{};renderWeekCard()},()=>{});
   (async()=>{try{isCoach=!!(await u.isOwner())||!!(await u.canEdit())}catch(e){}
     if(!isCoach)return;
     $('inboxTab').hidden=false;document.documentElement.style.setProperty('--tabs',5);
+    if(window.WRFB?.configured){WRFB.watchMembers(l=>{if(l){members=l.sort((a,b)=>a.email.localeCompare(b.email));renderCoachTools()}});renderCoachTools()}
     db.collection('inbox').onSnapshot(s=>{allQs=s.docs.map(d=>Object.assign({uid:d.id},d.data()));renderInbox()},()=>{});
     db.collection('replies').onSnapshot(s=>{allReplies={};s.docs.forEach(d=>allReplies[d.id]=d.data());renderInbox()},()=>{});
   })();
@@ -698,6 +748,7 @@ render();
       document.querySelectorAll('.dataWhere').forEach(li=>li.textContent='Your app data is stored with Google Firebase in Sydney, Australia.');
       const r=await WRFB.ready();if(!r)return;d=r.db;u=r.u;
       $('acctBox').hidden=false;$('acctEmail').textContent='Signed in as '+WRFB.email();
+      $('protoCard').hidden=true;$('verLine').textContent='Version 1.0 \u00b7 Dec 2026';member=null;renderPlans();loadMember();
       $('acctOut').onclick=()=>WRFB.signOut();
       $('acctDel').onclick=()=>{$('acctAsk').hidden=false};
       $('acctDelNo').onclick=()=>{$('acctAsk').hidden=true};
@@ -712,6 +763,7 @@ render();
     db=d;const ref=db.doc('data/users/'+id+'/progress');
     const snap=await ref.get();
     if(snap.exists){const r=snap.data();if(r&&r.updated>S.updated){S=JSON.parse(JSON.stringify(r));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}
+    if(member!==undefined)S.plan=member&&member.plan==='premium'?'premium':'standard';
     docRef=ref;uid=id;setupQuestions(u);
     if(!snap.exists||S.updated>(snap.data()?.updated||0))save();
     render();
