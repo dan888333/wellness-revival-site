@@ -390,7 +390,8 @@ function scale(name,val,cls='',lab=name){return `<div class="scale ${cls}" role=
 function renderWeekCard(){
   const w=S.week,W=S.weekly[w]||{},L=lesson(w);
   const fortEnd=w>0&&w%2===0&&w<26;
-  let h=`<h3>How do you feel?</h3><div class="mute">Week ${w}. If you feel good, you're doing something good for you. If not, we look at what to change.</div>${scale('feel',W.feel,'','How do you feel')}<div class="ends"><span>Awful</span><span>Amazing</span></div>`;
+  let h=w===0?`<div class="note"><b>Your why.</b> Finish this sentence, and keep going until you hit something that matters to you.<label class="f" for="whyToday" style="margin-top:10px">I want to feel better because\u2026</label><textarea id="whyToday" placeholder="e.g. I want to play with my grandkids without my back hurting">${esc(S.why||'')}</textarea><p class="mute" style="margin:6px 0 0">Only you can see this. It\u2019s saved on the You tab too, so you can read it on hard days.</p></div>`:'';
+  h+=`<h3>How do you feel?</h3><div class="mute">Week ${w}. If you feel good, you're doing something good for you. If not, we look at what to change.</div>${scale('feel',W.feel,'','How do you feel')}<div class="ends"><span>Awful</span><span>Amazing</span></div>`;
   if(W.feel&&W.feel<=3)h+=`<div class="note warn">Sorry you're feeling low. If you're unwell, please talk to your GP. In an emergency call 000. To talk to someone now, Lifeline is 13 11 14.</div>`;
   h+=`<label class="f" for="wnote">Anything to note this week?</label><textarea id="wnote" placeholder="Wins, struggles, anything you want to remember">${esc(W.note||'')}</textarea><p class="mute" style="margin:6px 0 0">Only you can see this note.</p>`;
   if(w>=26)h+=ciBox(w,W);
@@ -457,6 +458,7 @@ function openLesson(w){
     if(w===14||w===17)h+=`<p><button class="btn ghost" data-open="13">Watch the starter workout videos</button></p>`;
   }
   h+=L.quotes.map(q=>`<blockquote>"${esc(q[1])}"<cite>${esc(q[0])}</cite></blockquote>`).join('');
+  if(w===0)h+=`<div class="note"><b>Your why.</b> Finish this sentence, and keep going until you hit something that matters to you.<label class="f" for="whyLesson" style="margin-top:10px">I want to feel better because\u2026</label><textarea id="whyLesson" placeholder="e.g. I want to play with my grandkids without my back hurting">${esc(S.why||'')}</textarea><p class="mute" style="margin:6px 0 0">Only you can see this. It\u2019s saved on the You tab too, so you can read it on hard days.</p></div>`;
   if(L.reflect)h+=`<div class="note"><b>Reflect:</b> ${esc(L.reflect)}</div>`;
   if(w===2)h+=`<div class="note"><b>Your free weeks end here.</b> The full program carries on from week 3 with Read the label.</div>`;
   if(w>=19&&w<=24)h+=`<div class="note warn"><b>Safety:</b> if you have asthma, eczema or allergies, ask your GP or pharmacist before trying new products, and patch-test anything new on your skin. Don\u2019t mix cleaning products, especially vinegar or ammonia with bleach.</div>`;
@@ -614,7 +616,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{
   const t=e.target,w=S.week;
   if(t.id==='name'){S.name=t.value.slice(0,40);save();$('greet').textContent=$('greet').textContent.split(',')[0]+(S.name?', '+S.name:'')}
-  else if(t.id==='why'){S.why=t.value;save()}
+  else if(t.id==='why'||t.id==='whyToday'||t.id==='whyLesson'){S.why=t.value.slice(0,1000);save();['why','whyToday','whyLesson'].forEach(i=>{const x=$(i);if(x&&x!==t)x.value=S.why})}
   else if(/^g[012c]$/.test(t.id)){S.journal=S.journal||{};const J=S.journal[selDay]=S.journal[selDay]||{g:['','',''],c:''};if(t.id==='gc')J.c=t.value.slice(0,200);else J.g[+t.id[1]]=t.value.slice(0,200);save();clearTimeout(window.__rp);window.__rp=setTimeout(renderProgress,800)}
   else if(t.id==='ciWin'||t.id==='ciHelp'){(S.weekly[w]=S.weekly[w]||{})[t.id]=t.value.slice(0,500);save()}
   else if(t.id==='wnote'){(S.weekly[w]=S.weekly[w]||{}).note=t.value;save()}
