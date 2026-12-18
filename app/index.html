@@ -195,6 +195,8 @@ label.f,div.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
       <input id="name" autocomplete="given-name" placeholder="Your first name">
       <label class="f" for="why">Why I'm here</label>
       <textarea id="why" placeholder="I want to feel better because…"></textarea>
+      <label class="f" for="whyLine2">My one line</label>
+      <input id="whyLine2" maxlength="200" placeholder="Why I joined, in one line">
     </section>
     <section class="card">
       <h3>Program week</h3>
@@ -475,7 +477,7 @@ function openLesson(w){
   $('lsWeek').textContent=(w===0?'Kick-off':'Phase '+p.n+' \u00b7 '+p.name)+(w>26?' \u00b7 After week 26':' \u00b7 Week '+w);
   $('lsTitle').textContent=L.t;
   const ex=EXTRA[w]||{};let h='';
-  if(L.habit)h+=`<h4>This week's habit</h4><p>${esc(L.habit)}</p>`+(L.min?`<h4>Minimum day</h4><p>${esc(L.min)}</p>`:'');
+  if(L.habit)h+=`<h4>This week's habit</h4><p>${esc(L.habit)}</p>`+(w===0?`<label class="f" for="whyLesson">Why I'm here: I want to feel better because\u2026</label><textarea id="whyLesson" placeholder="e.g. I want to play with my grandkids without my back hurting">${esc(S.why||'')}</textarea>`:'')+(L.min?`<h4>Minimum day</h4><p>${esc(L.min)}</p>`+(w===0?`<label class="f" for="whyLine">My one line</label><input id="whyLine" maxlength="200" placeholder="e.g. To be fit enough to keep up with my kids" value="${esc(S.whyLine||'')}"><p class="mute" style="margin:6px 0 0">Only you can see these. They\u2019re saved on the You tab, so you can read them on hard days.</p>`:''):'');
   if(L.locked)h+=`<div class="note"><b>This lesson opens when you join the full program.</b> Your first 2 weeks are free. From week 3, members get every lesson, the weekly group call and more. Your habit ticks keep working either way. <b>Already a member?</b> Sign in with the email you joined with${window.WRFB?.configured&&!WRFB.emailVerified()?', then tap the link in the confirm email we sent you':''}. Questions? Ask at the group call, or email <a href="mailto:hello@thewellnessrevival.com">hello@thewellnessrevival.com</a>.</div>`;
   if(ex.pre)h+=ex.pre.map(x=>`<div class="note">${fmt(x)}</div>`).join('');
   if(ex.warn)h+=`<div class="note warn">${esc(ex.warn)}</div>`;
@@ -487,7 +489,6 @@ function openLesson(w){
     if(w===14||w===17)h+=`<p><button class="btn ghost" data-open="13">Watch the starter workout videos</button></p>`;
   }
   h+=L.quotes.map(q=>`<blockquote>"${esc(q[1])}"<cite>${esc(q[0])}</cite></blockquote>`).join('');
-  if(w===0)h+=`<div class="note"><b>Your why.</b> Finish this sentence, and keep going until you hit something that matters to you.<label class="f" for="whyLesson" style="margin-top:10px">I want to feel better because\u2026</label><textarea id="whyLesson" placeholder="e.g. I want to play with my grandkids without my back hurting">${esc(S.why||'')}</textarea><p class="mute" style="margin:6px 0 0">Only you can see this. It\u2019s saved on the You tab too, so you can read it on hard days.</p></div>`;
   if(L.reflect)h+=`<div class="note"><b>Reflect:</b> ${esc(L.reflect)}</div>`;
   if(w===2)h+=`<div class="note"><b>Your free weeks end here.</b> The full program carries on from week 3 with Read the label.</div>`;
   if(w>=19&&w<=24)h+=`<div class="note warn"><b>Safety:</b> if you have asthma, eczema or allergies, ask your GP or pharmacist before trying new products, and patch-test anything new on your skin. Don\u2019t mix cleaning products, especially vinegar or ammonia with bleach.</div>`;
@@ -584,6 +585,7 @@ function renderMe(){
   renderVoices();
   if(document.activeElement!==$('name'))$('name').value=S.name||'';
   if(document.activeElement!==$('why'))$('why').value=S.why||'';
+  if(document.activeElement!==$('whyLine2'))$('whyLine2').value=S.whyLine||'';
   $('start').value=S.start||today;
   $('wkNow').textContent='Week '+S.week;
   $('syncInfo').textContent=docRef?'Saved to your Claude account, so it follows you between your phone and computer.':'Saved on this device only.';
@@ -647,6 +649,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{
   const t=e.target,w=S.week;
   if(t.id==='name'){S.name=t.value.slice(0,40);save();$('greet').textContent=$('greet').textContent.split(',')[0]+(S.name?', '+S.name:'')}
+  else if(t.id==='whyLine'||t.id==='whyLine2'){S.whyLine=t.value.slice(0,200);save();['whyLine','whyLine2'].forEach(i=>{const x=$(i);if(x&&x!==t)x.value=S.whyLine})}
   else if(t.id==='why'||t.id==='whyToday'||t.id==='whyLesson'){S.why=t.value.slice(0,1000);save();['why','whyToday','whyLesson'].forEach(i=>{const x=$(i);if(x&&x!==t)x.value=S.why})}
   else if(/^g[012c]$/.test(t.id)){S.journal=S.journal||{};const J=S.journal[selDay]=S.journal[selDay]||{g:['','',''],c:''};if(t.id==='gc')J.c=t.value.slice(0,200);else J.g[+t.id[1]]=t.value.slice(0,200);save();clearTimeout(window.__rp);window.__rp=setTimeout(renderProgress,800)}
   else if(t.id==='ciWin'||t.id==='ciHelp'){(S.weekly[w]=S.weekly[w]||{})[t.id]=t.value.slice(0,500);save()}
