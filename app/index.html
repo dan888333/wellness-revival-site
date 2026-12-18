@@ -210,7 +210,7 @@ label.f,div.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
       <div class="mute">Finish this: "I want to feel better because…"</div>
       <label class="f" for="name">First name</label>
       <input id="name" autocomplete="given-name" placeholder="Your first name">
-      <label class="f" for="why">Why I'm here</label>
+      <label class="f" for="why">Why I'm here: I want to feel better because\u2026</label>
       <textarea id="why" placeholder="I want to feel better because…"></textarea>
       <label class="f" for="whyLine2">My one line</label>
       <input id="whyLine2" maxlength="200" placeholder="Why I joined, in one line">
@@ -415,7 +415,7 @@ function scale(name,val,cls='',lab=name){return `<div class="scale ${cls}" role=
 function renderWeekCard(){
   const w=S.week,W=S.weekly[w]||{},L=lesson(w);
   const fortEnd=w>0&&w%2===0&&w<26;
-  let h=w===0?`<div class="note"><b>Your why.</b> Finish this sentence, and keep going until you hit something that matters to you.<label class="f" for="whyToday" style="margin-top:10px">I want to feel better because\u2026</label><textarea id="whyToday" placeholder="e.g. I want to play with my grandkids without my back hurting">${esc(S.why||'')}</textarea><label class="f" for="whyLineToday">My one line: why I joined</label><input id="whyLineToday" maxlength="200" placeholder="e.g. To be fit enough to keep up with my kids" value="${esc(S.whyLine||'')}"><button class="btn coral full" data-printwhy="1" style="margin-top:12px">\u2399 Print my why for the fridge</button><p class="mute" style="margin:6px 0 0">Only you can see this. It\u2019s saved on the You tab too, so you can read it on hard days.</p></div>`:'';
+  let h=w===0?`<div class="note"><b>Your why.</b> Finish this sentence, and keep going until you hit something that matters to you.<label class="f" for="whyToday" style="margin-top:10px">Why I'm here: I want to feel better because\u2026</label><textarea id="whyToday" placeholder="e.g. I want to play with my grandkids without my back hurting">${esc(S.why||'')}</textarea><label class="f" for="whyLineToday">My one line</label><input id="whyLineToday" maxlength="200" placeholder="e.g. To be fit enough to keep up with my kids" value="${esc(S.whyLine||'')}"><button class="btn coral full" data-printwhy="1" style="margin-top:12px">\u2399 Print my why for the fridge</button><p class="mute" style="margin:6px 0 0">Only you can see this. It\u2019s saved on the You tab too, so you can read it on hard days.</p></div>`:'';
   h+=`<h3>How do you feel?</h3><div class="mute">Week ${w}. If you feel good, you're doing something good for you. If not, we look at what to change.</div>${scale('feel',W.feel,'','How do you feel')}<div class="ends"><span>Awful</span><span>Amazing</span></div>`;
   if(W.feel&&W.feel<=3)h+=`<div class="note warn">Sorry you're feeling low. If you're unwell, please talk to your GP. In an emergency call 000. To talk to someone now, Lifeline is 13 11 14.</div>`;
   h+=`<label class="f" for="wnote">Anything to note this week?</label><textarea id="wnote" placeholder="Wins, struggles, anything you want to remember">${esc(W.note||'')}</textarea><p class="mute" style="margin:6px 0 0">Only you can see this note.</p>`;
