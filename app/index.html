@@ -706,7 +706,7 @@ function renderCoachTools(){
   const c=$('coachTools');if(!c)return;
   c.innerHTML=`<section class="card"><h3>Members</h3><p class="mute" style="margin:4px 0 10px">Add the email each person paid with. They sign in to the app with that email to open weeks 3 and on.</p>
    <label class="f" for="mEmail">Email</label><input id="mEmail" type="email" autocomplete="off">
-   <div class="row2"><select id="mPlan" aria-label="Plan" style="font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff"><option value="standard">Standard</option><option value="premium">Premium</option></select><button class="btn" id="mAdd">Add member</button></div>
+   <div class="row2"><select id="mPlan" aria-label="Plan" style="font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="standard">Standard</option><option value="premium">Premium</option></select><button class="btn" id="mAdd">Add member</button></div>
    ${members.length?members.map(m=>`<div class="lrow" style="margin-top:8px"><span class="t"><b>${esc(m.email)}</b><span>${m.plan==='premium'?'Premium':'Standard'}</span></span><button class="btn ghost" data-mdel="${esc(m.email)}" style="width:auto">Remove</button></div>`).join(''):'<p class="mute" style="margin:10px 0 0">No members yet.</p>'}
   </section>
   <section class="card"><h3>Member lessons</h3><p class="mute" style="margin:4px 0 10px">Upload the member lessons file (weeks 3 and on) after the lessons change. Only members can read them.</p>
