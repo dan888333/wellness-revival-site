@@ -67,7 +67,7 @@ footer p{max-width:70em}
   <div>
     <h1>Don't make a resolution. Start one habit.</h1>
     <p class="lead">Most New Year resolutions fail because we try to change everything at once. Start free for 2 weeks and build one small habit at a time, with Daniel and Kylie in your corner.</p>
-    <div class="date">First group starts Monday 11 January 2027</div><br>
+    <div class="date" id="startDate">First group starts Monday 28 December, 7 pm Qld</div><br>
     <a class="btn" href="#join">Save my free spot</a>
   </div>
   <svg class="art" viewBox="0 0 600 460" role="img" aria-label="Illustration of a person walking a path towards a rising sun over green hills">
@@ -121,7 +121,7 @@ footer p{max-width:70em}
     <div>
       <h2>Save your free spot</h2>
       <p>Your first 2 weeks are free (the kick-off plus your first habit), with no card needed. After that you can keep going from A$39 a month with no lock-in, or simply stop. That's about $9 a week: less than two coffees, for a coach in your corner.</p>
-      <p>We'll email you before Monday 11 January with your week 0 kick-off, the app link and the time of the first group call.</p>
+      <p id="nextStep">We'll email you straight away with the app link, and the details of the live kick-off call on Monday 28 December at 7 pm Qld time (8 pm in Sydney).</p>
     </div>
     <form id="f" novalidate>
       <label for="nm">First name</label><input type="text" id="nm" autocomplete="given-name" required>
@@ -155,6 +155,9 @@ const weeks=[["Week 0 · Free","Find your why","Write down why you're here and t
 const faq=[["Do I need to be fit?","No. Week 1 is a 10-minute walk, and every habit has a minimum day version."],["Is there a strict diet?","No. Food changes come in slowly from week 7, and the bigger ones only later, after a check with your GP."],["Is it safe for me?","The program starts gently, but please talk to your GP before you start if you have a health condition. The program isn't suitable for anyone under 18."],["What happens after 2 weeks?","You can keep going with the full 26-week program, with no lock-in. Standard is A$39 a month (the app, weekly lessons and the weekly group call). Premium is A$79 a month and adds written replies from Daniel and Kylie to your questions. Or you can simply stop."],["How much time does it take?","A 5-minute lesson each Monday, your habit each day, and an optional weekly group call."]];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><b>${s[0]}</b><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join('');
+(function(){const now=new Date(),d=document.getElementById('startDate'),n=document.getElementById('nextStep');
+if(now>=new Date('2027-01-04T00:00:00+10:00')){d.textContent='Next group starts Monday 1 February';n.textContent="We'll email you straight away with the app link, and before Monday 1 February with the details of the live kick-off call.";}
+else if(now>=new Date('2026-12-28T20:00:00+10:00')){d.textContent='Our first group started 28 December. Join this week and catch up';n.textContent="We'll email you straight away with the app link. Start with week 0 in the app, and join our Sunday group call at 7 pm Qld.";}})();
 document.getElementById('weeks').innerHTML=weeks.map(w=>`<div class="wk"><span>${esc(w[0])}</span><div><b>${esc(w[1])}</b><p>${esc(w[2])}</p></div></div>`).join('');
 document.getElementById('faq').innerHTML=faq.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 // MailerLite form "Sign-up page" (January 2027 group).
@@ -167,7 +170,7 @@ f.addEventListener('submit',async e=>{
   if(!document.getElementById('c18').checked||!document.getElementById('cp').checked){msg.textContent='Please tick both boxes to join.';return}
   if(!SIGNUP_URL){msg.textContent='Preview only: this form isn\u2019t connected to an email list yet, so nothing was sent.';return}
   const body=new URLSearchParams({'fields[email]':em,'fields[name]':nm,'ml-submit':'1','anticsrf':'true'});
-  const done=()=>{msg.textContent=`Thanks ${nm}! Please check your email and tap the link to confirm your spot. We'll be in touch before Monday 11 January.`;f.reset()};
+  const done=()=>{msg.textContent=`Thanks ${nm}! Please check your email and tap the link to confirm your spot. Your welcome email with the app link is on its way.`;f.reset()};
   try{const r=await fetch(SIGNUP_URL,{method:'POST',body});const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;done()}
   catch(_){msg.textContent='Sorry, that didn\u2019t go through. Please try again.'}
 });
