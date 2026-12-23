@@ -608,7 +608,7 @@ function renderMe(){
   if(document.activeElement!==$('whyLine2'))$('whyLine2').value=S.whyLine||'';
   $('start').value=S.start||today;
   $('wkNow').textContent='Week '+S.week;
-  $('syncInfo').textContent=docRef?'Saved to your Claude account, so it follows you between your phone and computer.':'Saved on this device only.';
+  $('syncInfo').textContent=docRef?''+(window.WRFB?'Saved to your account, so it follows you between your phone and computer.':'Saved to your Claude account, so it follows you between your phone and computer.')+'':'Saved on this device only.';
 }
 
 // Phone reminders (store app only): daily habit nudge and Monday lesson
