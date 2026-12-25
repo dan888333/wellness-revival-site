@@ -177,7 +177,7 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><b>${s[0]}</b><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join('');
 (function(){const now=new Date(),d=document.getElementById('startDate'),n=document.getElementById('nextStep');
 if(now>=new Date('2027-01-04T00:00:00+10:00')){d.textContent='Next group starts Monday 1 February';n.textContent="We'll email you straight away with the app link, and before Monday 1 February with the details of the live kick-off call.";}
-else if(now>=new Date('2026-12-28T20:00:00+10:00')){d.textContent='Our first group started 28 December. Join this week and catch up';n.textContent="We'll email you straight away with the app link. Start with week 0 in the app, and join our Sunday group call at 7 pm Qld.";}})();
+else if(now>=new Date('2026-12-28T20:00:00+10:00')){d.textContent='Our first group started 28 December. Join by Sunday 3 January and catch up';n.textContent="We'll email you straight away with the app link. Start with week 0 in the app, and join our Sunday group call at 7 pm Qld.";}})();
 document.getElementById('weeks').innerHTML=weeks.map(w=>`<div class="wk"><span>${esc(w[0])}</span><div><b>${esc(w[1])}</b><p>${esc(w[2])}</p></div></div>`).join('');
 document.getElementById('faq').innerHTML=faq.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 // MailerLite form "Sign-up page" (January 2027 group).
