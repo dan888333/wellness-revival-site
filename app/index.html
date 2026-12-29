@@ -449,7 +449,7 @@ function ratingKeys(w){const k=[['energy','Energy'],['sleep','Sleep'],['painfree
 function renderCheckCard(){
   const w=S.week,c=$('checkCard');
   let h='';
-  if(w===0)h+=`<div class="note" style="margin-top:0"><b>Before you start:</b> if you have a health condition or an injury, or take regular medication, check with your GP before starting any new program. Tell Dan and Kylie anything you think we should know, on the group call or, on Premium, by message.</div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0">`;
+  if(w===0)h+=`<div class="note" style="margin-top:0"><b>Before you start:</b> if you have a health condition or an injury, or take regular medication, check with your GP before starting any new program. Tell Dan and Kylie anything you think we should know, on your welcome chat or by email.</div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0">`;
   if(w===10){
     h+=`<h3>Fasting safety check</h3><div class="mute">Next week we add our first fasting step, a 12-hour overnight break. Tick any that apply to you. Only you can see your answers.</div>`;
     h+=SCREEN.map((s,i)=>`<label class="chk"><input type="checkbox" id="scr${i}" data-scr="${i}" ${S.screen[i]?'checked':''}><span>${s}</span></label>`).join('');
@@ -507,7 +507,7 @@ function openLesson(w){
   $('lsTitle').textContent=L.t;
   const ex=EXTRA[w]||{};let h='';
   if(L.habit)h+=`<h4>This week's habit</h4><p>${esc(L.habit)}</p>`+(w===0?`<label class="f" for="whyLesson">Why I'm here: I want to feel better because\u2026</label><textarea id="whyLesson" placeholder="e.g. I want to play with my grandkids without my back hurting">${esc(S.why||'')}</textarea>`:'')+(L.min?`<h4>Minimum day</h4><p>${esc(L.min)}</p>`+(w===0?`<label class="f" for="whyLine">My one line</label><input id="whyLine" maxlength="200" placeholder="e.g. To be fit enough to keep up with my kids" value="${esc(S.whyLine||'')}"><p class="mute" style="margin:6px 0 0">Only you can see these. They\u2019re saved on the You tab, so you can read them on hard days.</p><button class="btn coral full" data-printwhy="1" style="margin-top:12px">\u2399 Print my why for the fridge</button>`:''):'');
-  if(L.locked)h+=`<div class="note"><b>This lesson opens when you join the full program.</b> Your first 2 weeks are free. From week 3, members get every lesson, a private monthly catch-up with Dan and Kylie, and more. Your habit ticks keep working either way. <b>Already a member?</b> Sign in with the email you joined with${window.WRFB?.configured&&!WRFB.emailVerified()?', then tap the link in the confirm email we sent you':''}. Questions? Ask at the group call, or email <a href="mailto:hello@thewellnessrevival.com">hello@thewellnessrevival.com</a>.</div>`;
+  if(L.locked)h+=`<div class="note"><b>This lesson opens when you join the full program.</b> Your first 2 weeks are free. From week 3, members get every lesson, a private monthly catch-up with Dan and Kylie, and more. Your habit ticks keep working either way. <b>Already a member?</b> Sign in with the email you joined with${window.WRFB?.configured&&!WRFB.emailVerified()?', then tap the link in the confirm email we sent you':''}. Questions? Email <a href="mailto:hello@thewellnessrevival.com">hello@thewellnessrevival.com</a>.</div>`;
   if(ex.pre)h+=ex.pre.map(x=>`<div class="note">${fmt(x)}</div>`).join('');
   if(ex.warn)h+=`<div class="note warn">${esc(ex.warn)}</div>`;
   if(L.why.length)h+=`<h4>Why it matters</h4>`+L.why.map(x=>`<p>${fmt(x)}</p>`).join('');
