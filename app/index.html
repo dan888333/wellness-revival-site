@@ -143,6 +143,17 @@ label.f,div.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
 .toast.on{opacity:1}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:4px;flex-wrap:wrap}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+.seg{display:grid;gap:8px;margin:6px 0 0}
+.seg.x2{grid-template-columns:1fr 1fr}.seg.x3{grid-template-columns:repeat(3,1fr)}
+.seg button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;padding:10px 12px}
+.seg button small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.seg button.on{background:var(--teal);border-color:var(--teal);color:#fff}.seg button.on small{color:#fff}
+.pnum{background:var(--teal);color:#F7F3EA;border-radius:18px;padding:18px;margin:0 0 14px;text-align:center}
+.pnum b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:42px;line-height:1.1;margin:4px 0}
+.pnum p{margin:8px 0 0;font-size:15px}
+.kg{display:flex;align-items:center;gap:10px}.kg input{width:110px;font-size:20px;font-weight:600}
+#pSlide{appearance:auto;padding:0;border:0;background:none;height:44px;accent-color:var(--coral);margin-top:6px;display:block}
+#protein td:last-child,#protein th:last-child{text-align:right;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -163,6 +174,11 @@ label.f,div.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
       <div class="days" id="days"></div>
       <div id="habits"></div>
       <div class="legend" id="legend"><span><i style="background:var(--teal)"></i>Done</span><span><i style="background:var(--coral)"></i>Minimum day</span></div>
+    </section>
+    <section class="card" id="protCard">
+      <h3>How much protein?</h3>
+      <p class="mute" style="margin:4px 0 12px">A quick guide to your day, and what it looks like as real food.</p>
+      <button class="btn ghost full" data-protein="1">Open the protein guide</button>
     </section>
     <section class="card" id="gratCard" hidden></section>
     <section class="card" id="weekCard"></section>
@@ -285,6 +301,36 @@ label.f,div.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
     <h2 id="lsTitle"></h2>
   </div></div>
   <div class="wrap lesson" id="lsBody"></div>
+</div>
+
+<div class="sheet" id="protein" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="head"><div class="wrap">
+    <button class="back" id="pBack">← Back</button>
+    <h2 id="pTitle">Your protein guide</h2>
+    <p style="margin:0">A rough daily amount to aim for, in real food.</p>
+  </div></div>
+  <div class="wrap" style="padding-top:18px">
+    <section class="card">
+      <label class="chk" style="padding-top:0"><input type="checkbox" id="pStop"><span><b>Tick this if any apply to you:</b> kidney disease, diabetes, pregnant or breastfeeding, a past or current eating disorder, or you've been told to limit protein.</span></label>
+    </section>
+    <section class="card" id="pForm">
+      <label class="f" for="pKg" style="margin-top:0">Your weight today</label>
+      <div class="kg"><input id="pKg" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="e.g. 68" aria-describedby="pErr"><span>kg</span></div>
+      <input type="range" id="pSlide" min="40" max="180" step="1" aria-label="Slide to set your weight in kilos">
+      <div class="ends"><span>40 kg</span><span>180 kg</span></div>
+      <label class="f" for="pCm">Your height</label>
+      <div class="kg"><input id="pCm" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="e.g. 170" aria-describedby="pErr"><span>cm</span></div>
+      <p class="mute" id="pErr" role="status" style="margin:6px 0 0"></p>
+      <div class="f" id="pGoalL">What matters most to you right now?</div>
+      <div class="seg" id="pGoals" role="group" aria-labelledby="pGoalL"></div>
+      <div id="pWho"><div class="f" id="pWhoL">Which one is you?</div>
+      <div class="seg x2" role="group" aria-labelledby="pWhoL"><button data-p="who" data-pv="w">Woman<small>70 or under</small></button><button data-p="who" data-pv="m">Man<small>70 or under</small></button><button data-p="who" data-pv="w70">Woman<small>Over 70</small></button><button data-p="who" data-pv="m70">Man<small>Over 70</small></button></div></div>
+      <div class="f" id="pMealL">How many times a day do you eat?</div>
+      <div class="seg x3" role="group" aria-labelledby="pMealL"><button data-p="meals" data-pv="2">2</button><button data-p="meals" data-pv="3">3</button><button data-p="meals" data-pv="5">5</button></div>
+      <p class="mute" style="margin:12px 0 0">Your answers stay on this device. We never see them.</p>
+    </section>
+    <div id="pOut" aria-live="polite"></div>
+  </div>
 </div>
 
 <nav class="tabs" aria-label="Main">
@@ -515,6 +561,7 @@ function openLesson(w){
     h+=`<h4>How to do it</h4><ul>`+L.how.map(x=>{let li=/:$/.test(x)?`<li class="sub">${esc(x)}</li>`:`<li>${fmt(x)}</li>`;
       if(ex.after&&x.startsWith(ex.after))li+=`</ul>${tbl(ex.table)}<ul>`;if(ex.after2&&x.startsWith(ex.after2))li+=`</ul>${tbl(ex.table2)}<ul>`;return li}).join('')+`</ul>`;
     if(w===13)h+=`<h4>Starter workout with Vita</h4><p class="mute">2 rounds, resting about a minute between exercises. Tap a clip to play.</p><div class="ex">${VIDS.map((v,i)=>`<figure><video src="videos/${i+1}.mp4" controls playsinline preload="metadata" muted loop></video><figcaption><b>${v[0]}</b>${v[1]} \u00b7 ${v[2]}</figcaption></figure>`).join('')}</div>`;
+    if(w===7||w===8)h+=`<p><button class="btn ghost" data-protein="1">Open the protein guide</button></p>`;
     if(w===14||w===17)h+=`<p><button class="btn ghost" data-open="13">Watch the starter workout videos</button></p>`;
   }
   h+=L.quotes.map(q=>`<blockquote>"${esc(q[1])}"<cite>${esc(q[0])}</cite></blockquote>`).join('');
@@ -620,6 +667,64 @@ function renderMe(){
   $('syncInfo').textContent=docRef?''+(window.WRFB?'Saved to your account, so it follows you between your phone and computer.':'Saved to your Claude account, so it follows you between your phone and computer.')+'':'Saved on this device only.';
 }
 
+// ---- Protein guide: free for everyone. Answers stay on this device and are never synced ----
+// Grams per kg by goal. 'alive' = Australian RDI (NHMRC). 'strong'/'steady' = 1.2 to 1.6 (AIS).
+// 'lose' = 1.2 to 1.6 (at least 1.2 while losing weight, Weijs 2017). 'older' = 1.0 to 1.2 (ESPEN, over 65), never below the RDI.
+// Above BMI 30 the sum uses the weight at BMI 30 (Weijs 2017), because extra fat needs little protein.
+const PKEY='wr-protein',RDI={w:.75,m:.84,w70:.94,m70:1.07};
+const GOALS=[
+ ['strong','Get strong','Lift weights and build muscle',[1.2,1.6],'It\u2019s 1.2 to 1.6 g a kilo, the daily range the Australian Institute of Sport gives athletes. It goes with lifting weights, so pair it with your strength sessions. Start at the lower end.'],
+ ['steady','Stay my weight, get stronger','Keep the scales steady and build strength',[1.2,1.6],'It\u2019s 1.2 to 1.6 g a kilo, the daily range the Australian Institute of Sport gives athletes. It\u2019s the same as \u201cGet strong\u201d. The difference is keeping your total food about the same, and letting the weights do the work.'],
+ ['lose','Lose weight, keep my strength','Look after your muscle while you eat a bit less',[1.2,1.6],'It\u2019s 1.2 to 1.6 g a kilo. Research on losing weight suggests at least 1.2 g to help hold on to muscle. Strength sessions help too.'],
+ ['older','Stay strong as I get older','Keep doing the things you love',[1,1.2],'It\u2019s about 1 to 1.2 g a kilo, the amount European nutrition experts suggest for healthy people over 65. If you\u2019re lifting weights, try \u201cGet strong\u201d too.'],
+ ['alive','Feel alive again','Everyday health, one habit at a time',null,'It\u2019s the Australian guideline for your age and sex. It\u2019s set to cover the basic needs of nearly all healthy people. When you start lifting weights, come back and pick \u201cGet strong\u201d.']];
+// Grams from the Healthy Bones Australia protein list (Australian Food Composition Database, release 3)
+const PFOOD=[['Chicken breast, cooked','100 g',30],['Lean beef, cooked','100 g',32],['Salmon, cooked','1 fillet (150 g)',35],['Tuna, drained','1 small can (70 g)',18],['Eggs','2 eggs',14],['Natural yoghurt','1 cup',13],['Firm tofu','150 g',20],['Lentils, cooked','\u00bd cup',8],['Cheddar','2 slices (40 g)',10],['Almonds','30 g',6]];
+const PMEALS=[['2 eggs and 1 cup of natural yoghurt',27],['100 g cooked chicken with \u00bd cup lentils',38],['150 g firm tofu with \u00bd cup edamame',30]];
+let P={meals:'3'};try{P=Object.assign(P,JSON.parse(localStorage.getItem(PKEY))||{})}catch(e){}
+function saveP(){try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}}
+function clearP(){P={meals:'3'};try{localStorage.removeItem(PKEY)}catch(e){}}
+function pNum(v){const s=String(v||'').trim().replace(',','.');return /^\d{1,3}(\.\d*)?$/.test(s)?+s:NaN}
+// Weight used in the sum: today's weight, or the weight at BMI 30 if that is lower
+function countKg(kg,cm){return Math.min(kg,30*(cm/100)**2)}
+function goalRates(goal,who){const g=GOALS.find(x=>x[0]===goal);if(!g[3])return [RDI[who]];return goal==='older'?[Math.max(g[3][0],RDI[who]),g[3][1]]:g[3]}
+const span=a=>a.length>1&&a[0]!==a[1]?`${a[0]} to ${a[1]} g`:`${a[0]} g`;
+function renderProtein(){
+  $('pStop').checked=!!P.stop;$('pForm').hidden=!!P.stop;
+  if(document.activeElement!==$('pKg'))$('pKg').value=P.kg||'';
+  if(document.activeElement!==$('pCm'))$('pCm').value=P.cm||'';
+  if(document.activeElement!==$('pSlide'))$('pSlide').value=pNum(P.kg)||40;
+  if(!$('pGoals').children.length)$('pGoals').innerHTML=GOALS.map(g=>`<button data-p="goal" data-pv="${g[0]}">${g[1]}<small>${g[2]}</small></button>`).join('');
+  document.querySelectorAll('#protein [data-p]').forEach(b=>{const on=P[b.dataset.p]===b.dataset.pv;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const needWho=P.goal==='alive'||P.goal==='older';$('pWho').hidden=!needWho;
+  const o=$('pOut'),kg=pNum(P.kg),cm=pNum(P.cm),okK=kg>=40&&kg<=180,okC=cm>=130&&cm<=220;$('pErr').textContent='';
+  if(P.stop){o.innerHTML=`<div class="note warn" style="margin-top:0"><b>Please check with your GP or dietitian first.</b> The right amount for you may be quite different, so we won't guess. They can give you your own number.</div>`;return}
+  const typing=id=>document.activeElement===$(id),msg=[];
+  if(P.kg&&!okK&&!(typing('pKg')&&kg<40))msg.push('This guide works from 40 to 180 kg. Outside that, a dietitian can work out your number.');
+  if(P.cm&&!okC&&!(typing('pCm')&&cm<130))msg.push('Please type your height in centimetres, from 130 to 220.');
+  $('pErr').textContent=msg.join(' ');
+  if(!okK||!okC||!P.goal||(needWho&&!P.who)){o.innerHTML=`<p class="mute" style="text-align:center">Fill in the boxes above and your guide shows here.</p>`;return}
+  const G=GOALS.find(g=>g[0]===P.goal);
+  if(P.goal==='lose'&&kg/(cm/100)**2<18.5){o.innerHTML=`<div class="note warn" style="margin-top:0"><b>Please talk to your GP before losing weight.</b> Your weight is already low for your height, so we won't give a number for this goal.</div>`;return}
+  const use=countKg(kg,cm),capped=use<kg,rates=goalRates(P.goal,P.who),n=+P.meals,day=rates.map(x=>Math.round(use*x)),per=rates.map(x=>Math.round(use*x/n));
+  o.innerHTML=`<div class="pnum">${G[1]}<b>${span(day)}</b>of protein a day, as a guide<p>That's about <strong>${span(per)}</strong> each time you eat, ${n} times a day.</p></div>
+  <section class="card"><h3>Where this comes from</h3><p style="margin:6px 0 0;font-size:15px">${G[4]}</p>
+  ${capped?`<div class="note"><b>We counted ${Math.round(use)} kg, not ${Math.round(kg)} kg.</b> Muscle needs plenty of protein, but body fat needs very little. Counting every kilo would give you a number that's too high, so for your height we stop at ${Math.round(use)} kg. A dietitian can fine-tune it for you.</div>`:''}
+  ${per[per.length-1]>=45?'<p style="margin:10px 0 0;font-size:15px">Those are big serves. If that\u2019s hard to eat, try more meals a day.</p>':''}</section>
+  <section class="card"><h3>What it looks like</h3><table><thead><tr><th>Food</th><th>Amount</th><th>Protein</th></tr></thead><tbody>${PFOOD.map(f=>`<tr><td><b>${f[0]}</b></td><td>${f[1]}</td><td>${f[2]} g</td></tr>`).join('')}</tbody></table>
+  <p style="margin:14px 0 0"><b>Put together</b></p><table><thead><tr><th>Meal idea</th><th>Protein</th></tr></thead><tbody>${PMEALS.map(f=>`<tr><td>${f[0]}</td><td>${f[1]} g</td></tr>`).join('')}</tbody></table>
+  <p class="mute" style="margin:8px 0 0">Amounts are approximate, from Healthy Bones Australia\u2019s protein list.</p></section>
+  <p class="mute">A general guide for healthy adults, not medical advice. Talk to your GP or a dietitian before a big change to what you eat.</p>`;
+}
+let pFocus=null;
+function openProtein(){stopTalk();pFocus=document.activeElement;renderProtein();const s=$('protein');s.classList.add('on');s.scrollTop=0;$('sheet').inert=true;document.querySelectorAll('.view,nav.tabs').forEach(x=>x.inert=true);document.body.style.overflow='hidden';$('pBack').focus()}
+function closeProtein(){$('protein').classList.remove('on');$('sheet').inert=false;if(!$('sheet').classList.contains('on')){document.body.style.overflow='';document.querySelectorAll('.view,nav.tabs').forEach(x=>x.inert=false)}pFocus?.focus?.()}
+$('pKg').addEventListener('input',e=>{P.kg=e.target.value.slice(0,5);saveP();renderProtein()});
+$('pCm').addEventListener('input',e=>{P.cm=e.target.value.slice(0,5);saveP();renderProtein()});
+$('pSlide').addEventListener('input',e=>{P.kg=e.target.value;saveP();renderProtein()});
+['pKg','pCm'].forEach(i=>$(i).addEventListener('blur',()=>setTimeout(renderProtein)));
+$('pStop').addEventListener('change',e=>{P.stop=e.target.checked;saveP();renderProtein()});
+
 // Phone reminders (store app only): daily habit nudge and Monday lesson
 const LN=()=>window.Capacitor?.isNativePlatform?.()&&window.Capacitor.Plugins?.LocalNotifications;
 const REM=[['daily','Daily habit reminder','Time for today\u2019s habit. Even a minimum day counts.','19:00'],['monday','New lesson on Monday','Your new lesson is ready. Take 5 minutes to read it.','07:00']];
@@ -644,6 +749,9 @@ document.addEventListener('click',e=>{
   if(t.dataset.v){document.querySelectorAll('nav.tabs button').forEach(b=>{b.classList.toggle('on',b===t);b.toggleAttribute('aria-current',b===t)});document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t.dataset.v));scrollTo(0,0);return}
   if(t.dataset.open!==undefined){openLesson(+t.dataset.open);return}
   if(t.id==='sheetBack'){closeLesson();return}
+  if(t.dataset.protein){openProtein();return}
+  if(t.id==='pBack'){closeProtein();return}
+  if(t.dataset.p){P[t.dataset.p]=t.dataset.pv;saveP();renderProtein();return}
   if(t.dataset.voice){S.voice=t.dataset.voice;save();renderVoices();stopTalk();talk([{el:null,text:SAMPLE}]);return}
   if(t.dataset.plan){S.plan=t.dataset.plan;save();renderPlans();renderWeekCard();toast(S.plan==='premium'?'Premium: ask Dan and Kylie directly':'Standard plan');return}
   if(t.dataset.printwhy){printWhy();return}
@@ -668,7 +776,7 @@ document.addEventListener('click',e=>{
   if(t.id==='resetNo'){$('resetAsk').hidden=true;return}
   if(t.id==='cGo'){if(!($('cAge').checked&&$('cHealth').checked))return;S.consent={at:Date.now(),v:'1.0'};save();renderConsent();return}
   if(t.id==='phClear'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Tap again to delete all photos';return}PH.clear().then(()=>{renderPhotoCard();renderCheckCard();toast('Photos deleted.')});return}
-  if(t.id==='resetYes'){PH.clear();S=fresh();save();$('resetAsk').hidden=true;render();toast('Cleared.');return}
+  if(t.id==='resetYes'){PH.clear();clearP();S=fresh();save();$('resetAsk').hidden=true;render();toast('Cleared.');return}
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='cAge'||e.target.id==='cHealth'){$('cGo').disabled=!($('cAge').checked&&$('cHealth').checked);return}
@@ -687,7 +795,7 @@ document.addEventListener('input',e=>{
   else if(t.id==='wreflect'||t.id==='lreflect'){const rw=t.id==='lreflect'?+t.dataset.w:w;(S.weekly[rw]=S.weekly[rw]||{}).reflect=t.value;save();const o=$(t.id==='wreflect'?'lreflect':'wreflect');if(o&&o!==t&&(o.id==='wreflect'?rw===w:+o.dataset.w===rw))o.value=t.value;clearTimeout(window.__rp);window.__rp=setTimeout(renderProgress,800)}
   else if(['waist','squats','pushups'].includes(t.id)){(S.checkins[w]=S.checkins[w]||{})[t.id]=t.value.slice(0,8);save();renderProgress()}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on'))closeLesson()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('protein').classList.contains('on')){closeProtein();return}if($('sheet').classList.contains('on'))closeLesson()});
 
 // ---- Questions: Standard = monthly catch-up, Premium = inbox ----
 let uid=null,isCoach=false,myQs={},myReplies={},allQs=[],allReplies={},coachList=[];
@@ -831,7 +939,7 @@ render();
       $('acctOut').onclick=()=>WRFB.signOut();
       $('acctDel').onclick=()=>{$('acctAsk').hidden=false};
       $('acctDelNo').onclick=()=>{$('acctAsk').hidden=true};
-      $('acctDelYes').onclick=async()=>{try{await WRFB.deleteAccount();try{localStorage.removeItem(KEY)}catch(e){}await PH.clear();location.reload()}
+      $('acctDelYes').onclick=async()=>{try{await WRFB.deleteAccount();try{localStorage.removeItem(KEY)}catch(e){}clearP();await PH.clear();location.reload()}
         catch(e){toast(e.message==='relogin'?'For safety, please sign in again, then tap Delete my account.':'Couldn\u2019t delete. Please try again.')}};
     }else{
       if(!window.claude?.use)return;
