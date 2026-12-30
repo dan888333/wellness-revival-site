@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1F5C5B">
+<title>How much protein do you need? Free guide | The Wellness Revival</title>
+<meta name="description" content="A free protein guide in real food, not powder. Pick your goal, add your weight and height, and see a rough daily amount. No sign-up needed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thewellnessrevival.com/protein.html">
+<meta property="og:title" content="How much protein do you need?">
+<meta property="og:description" content="A free guide in real food, not powder. No sign-up needed.">
+<meta property="og:image" content="https://thewellnessrevival.com/app/icons/icon-512.png">
+<link rel="canonical" href="https://thewellnessrevival.com/protein.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Copied from the app's protein guide (wellness-revival-app web/template.html). Change both together. */
+:root{color-scheme:light dark;--teal:#1F5C5B;--coral:#D9653F;--bg:light-dark(#F7F3EA,#0f2120);--card:light-dark(#fff,#173130);--ink:light-dark(#1d2a29,#eef1ea);--mute:light-dark(#5d6b69,#a7b5b2);--line:light-dark(#e4ddcf,#28504e);--soft:light-dark(#e8f0ee,#1c3b3a);--tealtx:light-dark(#1F5C5B,#7cc4c1);--coraltx:light-dark(#A9472A,#f0916f);--coraldk:#B9502D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+a{color:var(--tealtx)}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:12px;border:0;background:var(--teal);color:#fff;font-weight:600;text-decoration:none}
+.btn.light{background:#fff;color:var(--teal)}
+.btn.ghost{background:transparent;color:var(--tealtx);border:1.5px solid var(--line)}
+.btn.coral{background:var(--coraldk)}
+.btn.full{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+section.card h3{font-size:22px;margin-bottom:4px}
+.mute{color:var(--mute);font-size:14px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.note.warn{background:light-dark(#fbe7df,#3a2a22)}
+[hidden]{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--teal)}
+label.f,div.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.seg{display:grid;gap:8px;margin:6px 0 0}
+.seg.x2{grid-template-columns:1fr 1fr}.seg.x3{grid-template-columns:repeat(3,1fr)}
+.seg button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;padding:10px 12px}
+.seg button small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.seg button.on{background:var(--teal);border-color:var(--teal);color:#fff}.seg button.on small{color:#fff}
+.pnum{background:var(--teal);color:#F7F3EA;border-radius:18px;padding:18px;margin:0 0 14px;text-align:center}
+.pnum b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:42px;line-height:1.1;margin:4px 0}
+.pnum p{margin:8px 0 0;font-size:15px}
+.kg{display:flex;align-items:center;gap:10px}.kg input{width:110px;font-size:20px;font-weight:600}
+#pSlide{appearance:auto;padding:0;border:0;background:none;height:44px;accent-color:var(--coral);margin-top:6px;display:block}
+#protein td:last-child,#protein th:last-child{text-align:right;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.top{background:var(--teal);color:#F7F3EA;padding:18px 0 26px}.top a{color:#F7F3EA;font-family:"DM Serif Display",Georgia,serif;font-size:19px;text-decoration:none;display:inline-block;padding:10px 0}
+.top h1{font-size:38px;margin:14px 0 8px}.top p{margin:0;opacity:.95}
+.start{background:var(--coraldk);color:#fff;border-radius:18px;padding:22px 20px;margin:22px 0}.start h2{font-size:28px;margin:0 0 8px}.start p{margin:0 0 16px}
+footer{padding:0 0 40px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="https://thewellnessrevival.com/">The Wellness Revival</a>
+<h1>How much protein do you need?</h1><p>Pick your goal and get a rough daily amount, in real food. Free, with no sign-up.</p></div></header>
+<main id="protein">
+<div class="wrap" style="padding-top:18px">
+    <section class="card">
+      <label class="chk" style="padding-top:0"><input type="checkbox" id="pStop"><span><b>Tick this if any apply to you:</b> kidney disease, diabetes, pregnant or breastfeeding, a past or current eating disorder, or you've been told to limit protein.</span></label>
+    </section>
+    <section class="card" id="pForm">
+      <label class="f" for="pKg" style="margin-top:0">Your weight today</label>
+      <div class="kg"><input id="pKg" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="e.g. 68" aria-describedby="pErr"><span>kg</span></div>
+      <input type="range" id="pSlide" min="40" max="180" step="1" aria-label="Slide to set your weight in kilos">
+      <div class="ends"><span>40 kg</span><span>180 kg</span></div>
+      <label class="f" for="pCm">Your height</label>
+      <div class="kg"><input id="pCm" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="e.g. 170" aria-describedby="pErr"><span>cm</span></div>
+      <p class="mute" id="pErr" role="status" style="margin:6px 0 0"></p>
+      <div class="f" id="pGoalL">What matters most to you right now?</div>
+      <div class="seg" id="pGoals" role="group" aria-labelledby="pGoalL"></div>
+      <div id="pWho"><div class="f" id="pWhoL">Which one is you?</div>
+      <div class="seg x2" role="group" aria-labelledby="pWhoL"><button data-p="who" data-pv="w">Woman<small>70 or under</small></button><button data-p="who" data-pv="m">Man<small>70 or under</small></button><button data-p="who" data-pv="w70">Woman<small>Over 70</small></button><button data-p="who" data-pv="m70">Man<small>Over 70</small></button></div></div>
+      <div class="f" id="pMealL">How many times a day do you eat?</div>
+      <div class="seg x3" role="group" aria-labelledby="pMealL"><button data-p="meals" data-pv="2">2</button><button data-p="meals" data-pv="3">3</button><button data-p="meals" data-pv="5">5</button></div>
+      <p class="mute" style="margin:12px 0 0">Your answers stay on this page. We never see them or save them.</p>
+    </section>
+    <div id="pOut" aria-live="polite"></div>
+  </div>
+  <div class="wrap"><section class="start"><h2>Want help making it a habit?</h2>
+  <p>We’re Dan and Kylie from Mackay. Our 26-week program builds one small habit at a time, on your own or with your partner. Start any day. Your first 2 weeks are free, with no card needed.</p>
+  <a class="btn light full" href="https://thewellnessrevival.com/#join">Start free today</a></section></div>
+</main>
+<footer><div class="wrap mute">General education for people 18 and over. It isn’t medical advice and doesn’t replace your doctor. <a href="https://thewellnessrevival.com/privacy.html">Privacy Policy</a></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const RDI={w:.75,m:.84,w70:.94,m70:1.07};
+const GOALS=[
+ ['strong','Get strong','Lift weights and build muscle',[1.2,1.6],'It\u2019s 1.2 to 1.6 g a kilo, the daily range the Australian Institute of Sport gives athletes. It goes with lifting weights, so pair it with your strength sessions. Start at the lower end.'],
+ ['steady','Stay my weight, get stronger','Keep the scales steady and build strength',[1.2,1.6],'It\u2019s 1.2 to 1.6 g a kilo, the daily range the Australian Institute of Sport gives athletes. It\u2019s the same as \u201cGet strong\u201d. The difference is keeping your total food about the same, and letting the weights do the work.'],
+ ['lose','Lose weight, keep my strength','Look after your muscle while you eat a bit less',[1.2,1.6],'It\u2019s 1.2 to 1.6 g a kilo. Research on losing weight suggests at least 1.2 g to help hold on to muscle. Strength sessions help too.'],
+ ['older','Stay strong as I get older','Keep doing the things you love',[1,1.2],'It\u2019s about 1 to 1.2 g a kilo, the amount European nutrition experts suggest for healthy people over 65. If you\u2019re lifting weights, try \u201cGet strong\u201d too.'],
+ ['alive','Feel alive again','Everyday health, one habit at a time',null,'It\u2019s the Australian guideline for your age and sex. It\u2019s set to cover the basic needs of nearly all healthy people. When you start lifting weights, come back and pick \u201cGet strong\u201d.']];
+// Grams from the Healthy Bones Australia protein list (Australian Food Composition Database, release 3)
+const PFOOD=[['Chicken breast, cooked','100 g',30],['Lean beef, cooked','100 g',32],['Salmon, cooked','1 fillet (150 g)',35],['Tuna, drained','1 small can (70 g)',18],['Eggs','2 eggs',14],['Natural yoghurt','1 cup',13],['Firm tofu','150 g',20],['Lentils, cooked','\u00bd cup',8],['Cheddar','2 slices (40 g)',10],['Almonds','30 g',6]];
+const PMEALS=[['2 eggs and 1 cup of natural yoghurt',27],['100 g cooked chicken with \u00bd cup lentils',38],['150 g firm tofu with \u00bd cup edamame',30]];
+let P={meals:'3'};
+function pNum(v){const s=String(v||'').trim().replace(',','.');return /^\d{1,3}(\.\d*)?$/.test(s)?+s:NaN}
+// Weight used in the sum: today's weight, or the weight at BMI 30 if that is lower
+function countKg(kg,cm){return Math.min(kg,30*(cm/100)**2)}
+function goalRates(goal,who){const g=GOALS.find(x=>x[0]===goal);if(!g[3])return [RDI[who]];return goal==='older'?[Math.max(g[3][0],RDI[who]),g[3][1]]:g[3]}
+const span=a=>a.length>1&&a[0]!==a[1]?`${a[0]} to ${a[1]} g`:`${a[0]} g`;
+function renderProtein(){
+  $('pStop').checked=!!P.stop;$('pForm').hidden=!!P.stop;
+  if(document.activeElement!==$('pKg'))$('pKg').value=P.kg||'';
+  if(document.activeElement!==$('pCm'))$('pCm').value=P.cm||'';
+  if(document.activeElement!==$('pSlide'))$('pSlide').value=pNum(P.kg)||40;
+  if(!$('pGoals').children.length)$('pGoals').innerHTML=GOALS.map(g=>`<button data-p="goal" data-pv="${g[0]}">${g[1]}<small>${g[2]}</small></button>`).join('');
+  document.querySelectorAll('#protein [data-p]').forEach(b=>{const on=P[b.dataset.p]===b.dataset.pv;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const needWho=P.goal==='alive'||P.goal==='older';$('pWho').hidden=!needWho;
+  const o=$('pOut'),kg=pNum(P.kg),cm=pNum(P.cm),okK=kg>=40&&kg<=180,okC=cm>=130&&cm<=220;$('pErr').textContent='';
+  if(P.stop){o.innerHTML=`<div class="note warn" style="margin-top:0"><b>Please check with your GP or dietitian first.</b> The right amount for you may be quite different, so we won't guess. They can give you your own number.</div>`;return}
+  const typing=id=>document.activeElement===$(id),msg=[];
+  if(P.kg&&!okK&&!(typing('pKg')&&kg<40))msg.push('This guide works from 40 to 180 kg. Outside that, a dietitian can work out your number.');
+  if(P.cm&&!okC&&!(typing('pCm')&&cm<130))msg.push('Please type your height in centimetres, from 130 to 220.');
+  $('pErr').textContent=msg.join(' ');
+  if(!okK||!okC||!P.goal||(needWho&&!P.who)){o.innerHTML=`<p class="mute" style="text-align:center">Fill in the boxes above and your guide shows here.</p>`;return}
+  const G=GOALS.find(g=>g[0]===P.goal);
+  if(P.goal==='lose'&&kg/(cm/100)**2<18.5){o.innerHTML=`<div class="note warn" style="margin-top:0"><b>Please talk to your GP before losing weight.</b> Your weight is already low for your height, so we won't give a number for this goal.</div>`;return}
+  const use=countKg(kg,cm),capped=use<kg,rates=goalRates(P.goal,P.who),n=+P.meals,day=rates.map(x=>Math.round(use*x)),per=rates.map(x=>Math.round(use*x/n));
+  o.innerHTML=`<div class="pnum">${G[1]}<b>${span(day)}</b>of protein a day, as a guide<p>That's about <strong>${span(per)}</strong> each time you eat, ${n} times a day.</p></div>
+  <section class="card"><h3>Where this comes from</h3><p style="margin:6px 0 0;font-size:15px">${G[4]}</p>
+  ${capped?`<div class="note"><b>We counted ${Math.round(use)} kg, not ${Math.round(kg)} kg.</b> Muscle needs plenty of protein, but body fat needs very little. Counting every kilo would give you a number that's too high, so for your height we stop at ${Math.round(use)} kg. A dietitian can fine-tune it for you.</div>`:''}
+  ${per[per.length-1]>=45?'<p style="margin:10px 0 0;font-size:15px">Those are big serves. If that\u2019s hard to eat, try more meals a day.</p>':''}</section>
+  <section class="card"><h3>What it looks like</h3><table><thead><tr><th>Food</th><th>Amount</th><th>Protein</th></tr></thead><tbody>${PFOOD.map(f=>`<tr><td><b>${f[0]}</b></td><td>${f[1]}</td><td>${f[2]} g</td></tr>`).join('')}</tbody></table>
+  <p style="margin:14px 0 0"><b>Put together</b></p><table><thead><tr><th>Meal idea</th><th>Protein</th></tr></thead><tbody>${PMEALS.map(f=>`<tr><td>${f[0]}</td><td>${f[1]} g</td></tr>`).join('')}</tbody></table>
+  <p class="mute" style="margin:8px 0 0">Amounts are approximate, from Healthy Bones Australia\u2019s protein list.</p></section>
+  <p class="mute">A general guide for healthy adults, not medical advice. Talk to your GP or a dietitian before a big change to what you eat.</p>`;
+}
+$('pKg').addEventListener('input',e=>{P.kg=e.target.value.slice(0,5);renderProtein()});
+$('pCm').addEventListener('input',e=>{P.cm=e.target.value.slice(0,5);renderProtein()});
+$('pSlide').addEventListener('input',e=>{P.kg=e.target.value;renderProtein()});
+['pKg','pCm'].forEach(i=>$(i).addEventListener('blur',()=>setTimeout(renderProtein)));
+$('pStop').addEventListener('change',e=>{P.stop=e.target.checked;renderProtein()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(t){P[t.dataset.p]=t.dataset.pv;renderProtein()}});
+renderProtein();
+</script>
+</body>
+</html>
