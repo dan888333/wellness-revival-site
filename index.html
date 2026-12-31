@@ -60,6 +60,7 @@ input[type=text],input[type=email]{width:100%;font:16px Inter,sans-serif;padding
 .tick input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--teal)}
 form .btn{width:100%;margin-top:18px;background:var(--teal)}form .btn:hover{background:#174847}
 .msg{margin:14px 0 0;font-size:15px;font-weight:600}
+.sent{background:#fff;color:#173332;border-radius:22px;padding:26px}.sent h3{font-size:30px;color:#1F5C5B}.sent h3:focus{outline:0}.sent ol{padding-left:22px;margin:0 0 16px}.sent li{margin:0 0 12px}.sent p{margin:0 0 12px;overflow-wrap:anywhere}.junk{background:#fbe7df;border-radius:12px;padding:12px 14px}.sent button{background:none;border:0;padding:10px 0;min-height:44px;font:600 15px Inter,sans-serif;color:#1F5C5B;text-decoration:underline;cursor:pointer}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:10px}
 .faq summary{font-weight:600;cursor:pointer;min-height:28px}
 .faq p{margin:10px 0 0;color:var(--mute)}
@@ -149,6 +150,14 @@ footer p{max-width:70em}
       <button class="btn" type="submit">Start free today</button>
       <p class="msg" id="msg" role="status"></p>
     </form>
+    <div class="sent" id="sent" hidden>
+      <h3 id="sentH" tabindex="-1">Nearly there. Check your email</h3>
+      <p>We've sent a confirmation email to <b id="sentTo"></b>.</p>
+      <ol><li>Open the email from The Wellness Revival.</li><li>Tap the link inside it to confirm.</li><li>Your welcome email comes next, with the app link.</li></ol>
+      <p class="junk"><b>Can't see it after a few minutes?</b> Look in your junk or spam folder, then mark it as "Not junk" so our next emails reach you.</p>
+      <p>Still nothing? Email <a href="mailto:hello@thewellnessrevival.com">hello@thewellnessrevival.com</a> and we'll help.</p>
+      <button type="button" id="again">Wrong email? Go back and change it</button>
+    </div>
   </div>
 </section>
 
@@ -187,6 +196,7 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><b>${s[0]}</b><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join('');
 document.getElementById('weeks').innerHTML=weeks.map(w=>`<div class="wk"><span>${esc(w[0])}</span><div><b>${esc(w[1])}</b><p>${esc(w[2])}</p></div></div>`).join('');
 document.getElementById('faq').innerHTML=faq.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
+document.getElementById('again').onclick=()=>{document.getElementById('sent').hidden=true;document.getElementById('f').hidden=false;document.getElementById('em').focus()};
 // MailerLite form "Sign-up page". Joining its group starts the welcome emails.
 const SIGNUP_URL='https://assets.mailerlite.com/jsonp/2874091/forms/207093093670848375/subscribe';
 const f=document.getElementById('f'),msg=document.getElementById('msg');
@@ -197,9 +207,11 @@ f.addEventListener('submit',async e=>{
   if(!document.getElementById('c18').checked||!document.getElementById('cp').checked){msg.textContent='Please tick both boxes to join.';return}
   if(!SIGNUP_URL){msg.textContent='Preview only: this form isn\u2019t connected to an email list yet, so nothing was sent.';return}
   const body=new URLSearchParams({'fields[email]':em,'fields[name]':nm,'ml-submit':'1','anticsrf':'true'});
-  const done=()=>{msg.textContent=`Thanks ${nm}! Please check your email and tap the link to confirm. Your welcome email with the app link comes straight after.`;f.reset()};
+  const done=()=>{msg.textContent='';document.getElementById('sentTo').textContent=em;f.hidden=true;document.getElementById('sent').hidden=false;document.getElementById('sentH').focus({preventScroll:true});document.getElementById('sent').scrollIntoView({block:'center'})};
+  const go=f.querySelector('.btn');go.disabled=true;msg.textContent='Sending\u2026';
   try{const r=await fetch(SIGNUP_URL,{method:'POST',body});const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;done()}
   catch(_){msg.textContent='Sorry, that didn\u2019t go through. Please try again.'}
+  go.disabled=false;
 });
 }
 </script>
