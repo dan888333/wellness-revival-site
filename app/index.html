@@ -183,6 +183,11 @@ label.f,div.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
     <section class="card" id="gratCard" hidden></section>
     <section class="card" id="weekCard"></section>
     <section class="card" id="checkCard" hidden></section>
+    <section class="card" id="invCard" hidden>
+      <h3>Better with someone</h3>
+      <p class="mute" style="margin:4px 0 12px">Ask your partner or a friend to walk with you. It's free for them for 2 weeks too.</p>
+      <button class="btn ghost full" data-invite="1">Invite someone</button>
+    </section>
   </div>
 </div>
 
@@ -231,6 +236,11 @@ label.f,div.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
       <label class="f" for="whyLine2">My one line</label>
       <input id="whyLine2" maxlength="200" placeholder="Why I joined, in one line">
       <button class="btn coral full" data-printwhy="1" style="margin-top:12px">⎙ Print my why for the fridge</button>
+    </section>
+    <section class="card">
+      <h3>Better with someone</h3>
+      <p class="mute" style="margin:4px 0 12px">Ask your partner or a friend to walk with you. It's free for them for 2 weeks too.</p>
+      <button class="btn ghost full" data-invite="1">Invite someone</button>
     </section>
     <section class="card">
       <h3>Program week</h3>
@@ -415,7 +425,7 @@ function save(remote=true){
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
   if(remote&&docRef){clearTimeout(saveT);saveT=setTimeout(()=>{docRef.set(JSON.parse(JSON.stringify(S))).catch(()=>{})},1200)}
 }
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),Math.max(1800,m.length*70))}
 const lesson=w=>LESSONS.find(l=>l.w===w);
 const phaseOf=w=>PHASES.find(p=>w>=p.w[0]&&w<=p.w[1])||PHASES[5];
 const active=w=>HABITS.filter(h=>w>=h.from&&(!h.to||w<=h.to));
@@ -428,6 +438,15 @@ function renderConsent(){const c=$('consent');c.classList.toggle('on',!S.consent
 function dayLog(k){const lg=S.log[k]||{};return (k===today&&S.tw&&S.tw[k]!=null&&S.tw[k]!==S.week)?{}:lg}
 // Everyone starts on their own day: S.ws is the date they began the week they're on
 function weekStart(){return S.ws&&S.ws.w===S.week?S.ws.d:S.week===0?S.start:null}
+// Invite: opens the phone's own share menu, or copies the message. Nothing is sent by the app itself.
+const INVITE="I'm starting one small habit: a 10-minute walk after dinner. Want to do it with me? The first 2 weeks are free: https://thewellnessrevival.com";
+async function invite(){
+  if(navigator.share){try{await navigator.share({text:INVITE});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(INVITE);toast('Message copied. Paste it into a text or email.')}
+  catch(e){toast('Send them this link: thewellnessrevival.com')}
+}
+// Website only: the store apps can't link to web payments.
+const joinBtn=()=>window.Capacitor||member?'':`<p style="margin:12px 0 0">From A$39 a month, no lock-in. One price covers you and your partner.</p><div class="row2"><a class="btn" style="text-decoration:none;text-align:center" href="https://thewellnessrevival.com/#members">See how to join</a></div>`;
 function nudge(){
   const w=S.week,d=weekStart();if(!d||w>=26)return '';
   const days=Math.round((parse(today)-parse(d))/864e5);
@@ -456,6 +475,7 @@ function renderToday(){
       return `<button class="habit" data-h="${h.id}" data-s="${s}" aria-label="${esc(h.name(w))}: ${s===1?'done':s===2?'minimum day':'not done'}. Tap to change."><span class="tick">${s===1?'\u2713':s===2?'min':''}</span><span class="t"><b>${esc(h.name(w))}${isNew(h,w)?'<span class="new">New</span>':''}</b><span>${s===2?'Minimum day: ':'Minimum: '}${esc(h.min(w))}${extra}</span></span></button>`}).join('');
   }
   renderWeekCard();renderCheckCard();renderGrat();
+  $('invCard').hidden=w>2;
 }
 function renderGrat(){
   const c=$('gratCard');if(S.week<23){c.hidden=true;return}
@@ -553,7 +573,7 @@ function openLesson(w){
   $('lsTitle').textContent=L.t;
   const ex=EXTRA[w]||{};let h='';
   if(L.habit)h+=`<h4>This week's habit</h4><p>${esc(L.habit)}</p>`+(w===0?`<label class="f" for="whyLesson">Why I'm here: I want to feel better because\u2026</label><textarea id="whyLesson" placeholder="e.g. I want to play with my grandkids without my back hurting">${esc(S.why||'')}</textarea>`:'')+(L.min?`<h4>Minimum day</h4><p>${esc(L.min)}</p>`+(w===0?`<label class="f" for="whyLine">My one line</label><input id="whyLine" maxlength="200" placeholder="e.g. To be fit enough to keep up with my kids" value="${esc(S.whyLine||'')}"><p class="mute" style="margin:6px 0 0">Only you can see these. They\u2019re saved on the You tab, so you can read them on hard days.</p><button class="btn coral full" data-printwhy="1" style="margin-top:12px">\u2399 Print my why for the fridge</button>`:''):'');
-  if(L.locked)h+=`<div class="note"><b>This lesson opens when you join the full program.</b> Your first 2 weeks are free. From week 3, members get every lesson, a private monthly catch-up with Dan and Kylie, and more. Your habit ticks keep working either way. <b>Already a member?</b> Sign in with the email you joined with${window.WRFB?.configured&&!WRFB.emailVerified()?', then tap the link in the confirm email we sent you':''}. Questions? Email <a href="mailto:hello@thewellnessrevival.com">hello@thewellnessrevival.com</a>.</div>`;
+  if(L.locked)h+=`<div class="note"><b>This lesson opens when you join the full program.</b> Your first 2 weeks are free. From week 3, members get every lesson, a private monthly catch-up with Dan and Kylie, and more. Your habit ticks keep working either way. <b>Already a member?</b> Sign in with the email you joined with${window.WRFB?.configured&&!WRFB.emailVerified()?', then tap the link in the confirm email we sent you':''}. Questions? Email <a href="mailto:hello@thewellnessrevival.com">hello@thewellnessrevival.com</a>.${joinBtn()}</div>`;
   if(ex.pre)h+=ex.pre.map(x=>`<div class="note">${fmt(x)}</div>`).join('');
   if(ex.warn)h+=`<div class="note warn">${esc(ex.warn)}</div>`;
   if(L.why.length)h+=`<h4>Why it matters</h4>`+L.why.map(x=>`<p>${fmt(x)}</p>`).join('');
@@ -566,7 +586,7 @@ function openLesson(w){
   }
   h+=L.quotes.map(q=>`<blockquote>"${esc(q[1])}"<cite>${esc(q[0])}</cite></blockquote>`).join('');
   if(L.reflect)h+=`<div class="note"><b>Reflect:</b> ${esc(L.reflect)}<label class="f" for="lreflect" style="margin-top:10px">Your answer</label><textarea id="lreflect" data-w="${w}" placeholder="Write your thoughts. Only you can see them, and you can look back on them in Progress.">${esc((S.weekly[w]||{}).reflect||'')}</textarea></div>`;
-  if(w===2)h+=`<div class="note"><b>Your free weeks end here.</b> The full program carries on from week 3 with Read the label.</div>`;
+  if(w===2)h+=`<div class="note"><b>Your free weeks end here.</b> The full program carries on from week 3 with Read the label.${joinBtn()}</div>`;
   if(w>=19&&w<=24)h+=`<div class="note warn"><b>Safety:</b> if you have asthma, eczema or allergies, ask your GP or pharmacist before trying new products, and patch-test anything new on your skin. Don\u2019t mix cleaning products, especially vinegar or ammonia with bleach.</div>`;
   if(w>=13&&w<=18)h+=`<div class="note warn"><b>Safety first:</b> if you have back pain, an injury, a heart condition or joint replacements, see your GP or physio before starting.</div>`;
   if(w>=11&&Object.values(S.screen).some(Boolean))h+=`<div class="note warn">You ticked something on the fasting check in week 10. Only take fasting steps your GP has OK\u2019d, and let Dan and Kylie know what they said so we can adjust your plan.</div>`;
@@ -745,6 +765,7 @@ document.addEventListener('change',e=>{const k=e.target.dataset?.ph;if(k&&e.targ
 document.addEventListener('change',e=>{const id=e.target.id||'';if(!/^remt?-/.test(id))return;const r=remState(),k=id.split('-')[1];
   if(id.startsWith('remt-'))r[k].time=e.target.value||r[k].time;else r[k].on=e.target.checked;save();applyRem()});
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-invite]')){invite();return}
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.v){document.querySelectorAll('nav.tabs button').forEach(b=>{b.classList.toggle('on',b===t);b.toggleAttribute('aria-current',b===t)});document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t.dataset.v));scrollTo(0,0);return}
   if(t.dataset.open!==undefined){openLesson(+t.dataset.open);return}

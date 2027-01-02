@@ -63,7 +63,7 @@ input[type=text],input[type=email]{width:100%;font:16px Inter,sans-serif;padding
 .tick input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--teal)}
 form .btn{width:100%;margin-top:18px;background:var(--teal)}form .btn:hover{background:#174847}
 .msg{margin:14px 0 0;font-size:15px;font-weight:600}
-.sent{background:#fff;color:#173332;border-radius:22px;padding:26px}.sent h3{font-size:30px;color:#1F5C5B}.sent h3:focus{outline:0}.sent ol{padding-left:22px;margin:0 0 16px}.sent li{margin:0 0 12px}.sent p{margin:0 0 12px;overflow-wrap:anywhere}.junk{background:#fbe7df;border-radius:12px;padding:12px 14px}.sent button{background:none;border:0;padding:10px 0;min-height:44px;font:600 15px Inter,sans-serif;color:#1F5C5B;text-decoration:underline;cursor:pointer}
+.sent{background:#fff;color:#173332;border-radius:22px;padding:26px}.sent h3{font-size:30px;color:#1F5C5B}.sent h3:focus{outline:0}.sent ol{padding-left:22px;margin:0 0 16px}.sent li{margin:0 0 12px}.sent p{margin:0 0 12px;overflow-wrap:anywhere}.junk{background:#fbe7df;border-radius:12px;padding:12px 14px}.inv{border-top:1px solid #d9d2c3;padding-top:16px;margin-top:16px}.inv .btn{background:#1F5C5B}.inv #invMsg{margin:10px 0 0;min-height:1.5em}.sent #again{background:none;border:0;padding:10px 0;min-height:44px;font:600 15px Inter,sans-serif;color:#1F5C5B;text-decoration:underline;cursor:pointer}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:10px}
 .faq summary{font-weight:600;cursor:pointer;min-height:28px}
 .faq p{margin:10px 0 0;color:var(--mute)}
@@ -160,6 +160,7 @@ footer p{max-width:70em}
       <p class="junk"><b>Can't see it after a few minutes?</b> Look in your junk or spam folder, then mark it as "Not junk" so our next emails reach you.</p>
       <p>Still nothing? Email <a href="mailto:hello@thewellnessrevival.com">hello@thewellnessrevival.com</a> and we'll help.</p>
       <button type="button" id="again">Wrong email? Go back and change it</button>
+      <div class="inv"><p><b>Better with someone.</b> Ask your partner or a friend to walk with you. It's free for them for 2 weeks too.</p><button type="button" class="btn" id="invite">Invite someone</button><p id="invMsg" role="status"></p></div>
     </div>
   </div>
 </section>
@@ -200,6 +201,11 @@ document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><b>${
 document.getElementById('weeks').innerHTML=weeks.map(w=>`<div class="wk"><span>${esc(w[0])}</span><div><b>${esc(w[1])}</b><p>${esc(w[2])}</p></div></div>`).join('');
 document.getElementById('faq').innerHTML=faq.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 document.getElementById('again').onclick=()=>{document.getElementById('sent').hidden=true;document.getElementById('f').hidden=false;document.getElementById('em').focus()};
+// Invite: opens the phone's own share menu, or copies the message. Nothing is sent by the page.
+const INVITE="I'm starting one small habit: a 10-minute walk after dinner. Want to do it with me? The first 2 weeks are free: https://thewellnessrevival.com";
+document.getElementById('invite').onclick=async()=>{const m=document.getElementById('invMsg');m.textContent='';
+  if(navigator.share){try{await navigator.share({text:INVITE});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(INVITE);m.textContent='Message copied. Paste it into a text or email.'}catch(e){m.textContent='Send them this link: thewellnessrevival.com'}};
 // MailerLite form "Sign-up page". Joining its group starts the welcome emails.
 const SIGNUP_URL='https://assets.mailerlite.com/jsonp/2874091/forms/207093093670848375/subscribe';
 const f=document.getElementById('f'),msg=document.getElementById('msg');
